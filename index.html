@@ -90,6 +90,7 @@
 }
 </script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/circle-paint.webp" as="image" fetchpriority="high">
 <link rel="preload" href="fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -125,8 +126,8 @@
 <section id="top" aria-label="Known Before Built" class="top-section">
 <div class="top-box">
 <sc-if value="{{motionOn}}" hint-placeholder-val="{{ true }}" hidden></sc-if>
-<sc-if value="{{motionOff}}" hint-placeholder-val="{{ false }}" hidden><img src="assets/circle-static.webp" alt="" class="top-img"></sc-if>
-<img src="assets/circle-paint.webp" data-ink-src="assets/circle-static.webp" alt="" elementtiming="hero-ring" class="top-img-2"></div>
+<sc-if value="{{motionOff}}" hint-placeholder-val="{{ false }}" hidden><img loading="lazy" src="assets/circle-static.webp" alt="" class="top-img"></sc-if>
+<img src="assets/circle-paint.webp" data-ink-src="assets/circle-static.webp" alt="" elementtiming="hero-ring" fetchpriority="high" class="top-img-2"></div>
 
 <div class="top-copy">
 <h1 class="top-h">Innovation, minus the theater. <span class="top-h-o">De‑risk your product bets.</span></h1>
@@ -165,9 +166,9 @@
 <!-- 3D book, ported from the Grant & Bear page: drag, arrow keys, leans towards the cursor -->
 <div ref="{{setStage}}" class="kbstage get-box" dc-onPointerDown="{{bDown}}" dc-onPointerMove="{{bMove}}" dc-onPointerUp="{{bUp}}" dc-onPointerCancel="{{bUp}}">
 <div ref="{{setBook3}}" class="kbbook" role="img" aria-label="Known Before Built by Andreas Mitschke. Drag, or use the arrow keys, to turn the book." tabindex="0" dc-onKeyDown="{{bKey}}">
-<div class="kbface kbfront"><img src="assets/book-front.jpg" width="760" height="1216" alt="Front cover of Known Before Built: How Established Enterprises Build Scalable Growth By Productizing Their Expertise, by Andreas Mitschke" draggable="false"><i class="kbshade"></i></div>
-<div class="kbface kbback"><img src="assets/book-back.jpg" width="760" height="1216" alt="Back cover of Known Before Built" draggable="false"><i class="kbshade"></i></div>
-<div class="kbface kbspine"><img src="assets/book-spine.jpg" width="104" height="1216" alt="" draggable="false"><i class="kbshade"></i></div>
+<div class="kbface kbfront"><img loading="lazy" decoding="async" src="assets/book-front.jpg" width="760" height="1216" alt="Front cover of Known Before Built: How Established Enterprises Build Scalable Growth By Productizing Their Expertise, by Andreas Mitschke" draggable="false"><i class="kbshade"></i></div>
+<div class="kbface kbback"><img loading="lazy" decoding="async" src="assets/book-back.jpg" width="760" height="1216" alt="Back cover of Known Before Built" draggable="false"><i class="kbshade"></i></div>
+<div class="kbface kbspine"><img loading="lazy" decoding="async" src="assets/book-spine.jpg" width="104" height="1216" alt="" draggable="false"><i class="kbshade"></i></div>
 <div class="kbface kbfore"><i class="kbshade"></i></div>
 <div class="kbface kbtop"><i class="kbshade"></i></div>
 <div class="kbface kbbottom"><i class="kbshade"></i></div>
@@ -441,8 +442,8 @@
 <figure id="sample" class="book-figure">
 <button type="button" ref="{{setSpread}}" class="kbspreadbtn" dc-onClick="{{openSpread}}" aria-label="Open pages 60–61 from Chapter III: A lesson from history: the Solow Paradox for today’s AI">
 <div class="kbspread book-box-5">
-<div class="kbpg kbpgL kbpgimg"><img src="assets/page-60.webp" alt="Page 60 of Known Before Built: A lesson from history — the Solow Paradox" draggable="false"></div>
-<div class="kbpg kbpgR kbpgimg"><img src="assets/page-61.webp" alt="Page 61 of Known Before Built: the Solow Paradox, continued, applied to AI-assisted delivery" draggable="false"></div>
+<div class="kbpg kbpgL kbpgimg"><img loading="lazy" decoding="async" src="assets/page-60.webp" alt="Page 60 of Known Before Built: A lesson from history — the Solow Paradox" draggable="false"></div>
+<div class="kbpg kbpgR kbpgimg"><img loading="lazy" decoding="async" src="assets/page-61.webp" alt="Page 61 of Known Before Built: the Solow Paradox, continued, applied to AI-assisted delivery" draggable="false"></div>
 </div>
 </button>
 <div ref="{{setSpreadShadow}}" aria-hidden="true" class="book-box-6"></div>
@@ -451,8 +452,8 @@
 <sc-if value="{{spreadOpen}}" hint-placeholder-val="{{ false }}" hidden>
 <div class="kbzoom" role="dialog" aria-modal="true" aria-label="Pages 60–61 from Chapter III. Click or press Escape to close." tabindex="-1" ref="{{setZoom}}" dc-onClick="{{closeSpread}}" dc-onKeyDown="{{zoomKey}}">
 <div ref="{{setBig}}" class="kbspread kbspreadbig book-box-7">
-<div class="kbpg kbpgL kbpgimg"><img src="assets/page-60.webp" alt="Page 60 of Known Before Built: A lesson from history — the Solow Paradox" draggable="false"></div>
-<div class="kbpg kbpgR kbpgimg"><img src="assets/page-61.webp" alt="Page 61 of Known Before Built: the Solow Paradox, continued, applied to AI-assisted delivery" draggable="false"></div>
+<div class="kbpg kbpgL kbpgimg"><img loading="lazy" decoding="async" src="assets/page-60.webp" alt="Page 60 of Known Before Built: A lesson from history — the Solow Paradox" draggable="false"></div>
+<div class="kbpg kbpgR kbpgimg"><img loading="lazy" decoding="async" src="assets/page-61.webp" alt="Page 61 of Known Before Built: the Solow Paradox, continued, applied to AI-assisted delivery" draggable="false"></div>
 </div>
 </div>
 </sc-if>
@@ -460,7 +461,7 @@
 <!-- stories -->
 </section><section id="author" aria-labelledby="s7h" class="author-section">
 <div class="author-box">
-<img ref="{{setPortrait}}" src="assets/andreas-mitschke-portrait-web.webp" alt="Portrait of Andreas Mitschke" class="author-img">
+<img loading="lazy" decoding="async" ref="{{setPortrait}}" src="assets/andreas-mitschke-portrait-web.webp" alt="Portrait of Andreas Mitschke" class="author-img">
 </div>
 <div class="author-box-2">
 <h2 id="s7h" class="author-title">Andreas Mitschke</h2>
@@ -476,7 +477,7 @@
 </div>
 
 <div class="author-box-5">
-<img src="assets/circle.webp" alt="" data-ink-mode="glisten" data-ink-glisten="0.55" data-ink-motes="2.4" data-ink-front="0.12" data-ink-center=".499 .499" data-ink-ref="520" class="author-img-2"><div class="author-box-6">
+<img loading="lazy" decoding="async" src="assets/circle.webp" alt="" data-ink-mode="glisten" data-ink-glisten="0.55" data-ink-motes="2.4" data-ink-front="0.12" data-ink-center=".499 .499" data-ink-ref="520" class="author-img-2"><div class="author-box-6">
 <p ref="{{setQuote}}" class="author-text-3">If you run the system inside your organization, I would like to hear what happened. What worked, what got adopted, and what you think is missing.</p>
 <div ref="{{setMailRow}}" class="author-box-7"><a href="mailto:andreas@andreasmitschke.com" ref="{{fxRef}}" data-fx="link" class="author-link">andreas@andreasmitschke.com</a></div>
 </div>
