@@ -234,7 +234,7 @@ html.kb-nav-float :is(.nav-nav,body>header.wrap)::after{opacity: 1}
 .top-box{position: absolute; left: 720px; top: 30px; width: 640px; height: 669px}
 .top-img{width: 640px; height: 669px; display: block}
 .top-img-2{display: block; position: absolute; left: 41px; top: -47px}
-html.kb-ringwait .top-img-2{visibility: hidden}
+html.js .top-img-2[data-ink-intro]{visibility: hidden}   /* js/heroink.js lays the ring down (sweep) and shows it */
 .top-copy{position: absolute; left: 120px; top: 50px; width: 660px}
 /* the promise is the headline; the book's title is in the navigation */
 .top-h{margin: 0; font: 900 88px/.97 Archivo, sans-serif; letter-spacing: -0.035em; text-wrap: balance}
