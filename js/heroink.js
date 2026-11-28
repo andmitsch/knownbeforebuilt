@@ -1,6 +1,7 @@
 /* Known Before Built: the hero ring stays alive.
-   The ring paints itself once (circle-paint.webp, ~2 s). After that a WebGL layer takes over with the identical
-   final frame (circle-static.webp) and lets it breathe: the wet paint flows a little, a soft light travels round
+   On the site the ring is laid down by the sweep intro (data-ink-intro="sweep", below) from circle-static.webp alone;
+   an image without an intro (a paint-in animation file, or the still itself) is taken over by a WebGL layer showing the
+   identical final frame (circle-static.webp), which then breathes: the wet paint flows a little, a soft light travels round
    the ring, now and then a small hive of glints twinkles on the thick paint, a few orange motes drift past it,
    and a cursor moving over the brush sets off a few brighter glints scattered around it. Same material as the plasma stream further down.
    The swap is a single frame onto an identical picture, then the motion eases in over a few seconds. Paused when off screen or in a hidden tab;
@@ -11,7 +12,12 @@
    still): instead of the painted animation the ring is laid down in watercolor - eight translucent brush strokes run
    clockwise round it at different radii, with brush pressure, dry-brush streaks, pigment gathering at the wet edges
    and paper granulation; then the thick paint settles on top along the original brush path and the washes dry away
-   (data-ink-halo="0..1" keeps a faint wash behind the ring). Ends on the identical still, then the glistening starts. */
+   (data-ink-halo="0..1" keeps a faint wash behind the ring). Ends on the identical still, then the glistening starts.
+   data-ink-intro="sweep": no washes, only the thick paint laid down along the original brush path, clockwise from
+   just left of 12 o'clock, from the still image alone (no extra download). data-ink-sweep="start duration light ragged"
+   (defaults 0 1.6 0.6 1): seconds before it starts, seconds for one turn, light on the wet front 0..1, raggedness of the front.
+   Without a paint-in animation (the image already shows the still) the glistening starts after half a second.
+   Every variant adds html.kb-brushed when the ring is complete (the headline's sheen waits for it). */
 (function () {
   if (window.KBHeroInk) return;
   var FS = [
@@ -19,7 +25,7 @@
     'uniform sampler2D tex; uniform vec2 R; uniform float T; uniform float K;',
     'uniform vec4 SP[5]; uniform float SR[5]; uniform vec4 TP[24];',
     'uniform vec2 CC; uniform float FL; uniform float GA; uniform float UR; uniform float MS; uniform float MF;',
-    'uniform float W; uniform float HL; uniform vec3 BG; uniform sampler2D BT; uniform vec4 ST[8]; uniform vec4 SU[8];',
+    'uniform float W; uniform float HL; uniform vec3 BG; uniform sampler2D BT; uniform vec4 ST[8]; uniform vec4 SU[8]; uniform vec4 SW;',
     'varying vec2 vUv;',
     'float hs(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}',
     'vec2 h2(vec2 p){p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)));return -1.+2.*fract(sin(p)*43758.5453);}',
@@ -110,8 +116,10 @@
     '  dn*=mix(1.,HL,smoothstep(2.75,3.45,W));',                                  // washes dry away (or stay faintly: HL)
     '  float h=hu/max(hw,.001)*1.1+.35*nz(uv*3.5+2.2);',                              // each stroke a slightly different orange
     '  vec3 Tr=exp(-vec3(.015+.05*max(h,0.),.78+.2*h,2.9-.45*h)*dn); float wa=clamp(dn*7.,0.,1.);',
-    '  float f4=(W-1.05)/1.65; float v4=smoothstep(0.,.08,f4-au*.97-.06*nz(vec2(r*12.,a*3.))-.03*nz(uv*R/(20.*px)));',
-    '  col*=v4; A*=v4;',                                                         // the thick paint settles along the same path
+    // the thick paint settles along the same path (SW: start s, duration s, wet-edge light, raggedness of the front)
+    '  float f4=(W-SW.x)/SW.y; float e4=f4-au*.97-(.06*nz(vec2(r*12.,a*3.))+.03*nz(uv*R/(20.*px)))*SW.w; float v4=smoothstep(0.,.08,e4);',
+    '  col*=v4; A*=v4;',
+    '  col+=vec3(1.,.86,.66)*SW.z*.55*smoothstep(0.,.03,e4)*(1.-smoothstep(.03,.15,e4))*A;',   // fresh paint at the brush front catches the light
     '  col+=BG*Tr*wa*(1.-A); A+=wa*(1.-A);',
     ' }',
     ' gl_FragColor=vec4(min(col,vec3(A)),A);',
@@ -121,7 +129,10 @@
 
   function attach(img, staticSrc) {
     if (!img || img.__kbInk) return; img.__kbInk = 1;
-    var WC = img.getAttribute('data-ink-intro') === 'watercolor', WDUR = 3.45;
+    var INTRO = img.getAttribute('data-ink-intro'), SWP = INTRO === 'sweep', WC = INTRO === 'watercolor' || SWP;
+    var swa = (img.getAttribute('data-ink-sweep') || '').split(/[\s,]+/).map(parseFloat), swd = SWP ? [0, 1.6, 0.6, 1] : [1.05, 1.65, 0, 1];
+    for (var si = 0; si < 4; si++) if (!(swa[si] >= 0)) swa[si] = swd[si];
+    var WDUR = SWP ? swa[0] + swa[1] * 1.22 + 0.05 : 3.45;
     var bail = function () { if (WC) img.style.visibility = 'visible'; };   // the watercolor variant starts with the image hidden
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) return bail();
@@ -139,7 +150,7 @@
     var uR = gl.getUniformLocation(pr, 'R'), uT = gl.getUniformLocation(pr, 'T'), uK = gl.getUniformLocation(pr, 'K');
     var uSP = gl.getUniformLocation(pr, 'SP[0]'), uSR = gl.getUniformLocation(pr, 'SR[0]'), uTP = gl.getUniformLocation(pr, 'TP[0]');
     var uW = gl.getUniformLocation(pr, 'W'), uHL = gl.getUniformLocation(pr, 'HL'), uBG = gl.getUniformLocation(pr, 'BG'), uST = gl.getUniformLocation(pr, 'ST[0]'), uSU = gl.getUniformLocation(pr, 'SU[0]');
-    gl.uniform1f(uW, -1);
+    gl.uniform1f(uW, -1); gl.uniform4f(gl.getUniformLocation(pr, 'SW'), swa[0], swa[1], swa[2], swa[3]);
     // data-ink-mode="glisten" (the brush beside the author's note): no paint-in and no wet flow - the glints, the hives,
     // the light travelling round, the cursor glints and the motes. data-ink-center="x y" is the ring's centre in that image
     // (fractions), data-ink-ref the height in CSS px at which the glints have their hero size (they scale with the ring),
@@ -261,7 +272,7 @@
       var a = new Float32Array(32), b = new Float32Array(32);
       STROKES.forEach(function (S, i) {
         a[i * 4] = S[0]; a[i * 4 + 1] = S[1]; a[i * 4 + 2] = S[2]; a[i * 4 + 3] = S[3];
-        b[i * 4] = S[4]; b[i * 4 + 1] = S[5]; b[i * 4 + 2] = S[6]; b[i * 4 + 3] = 1 + Math.random() * 50;
+        b[i * 4] = S[4]; b[i * 4 + 1] = S[5]; b[i * 4 + 2] = SWP ? 0 : S[6]; b[i * 4 + 3] = 1 + Math.random() * 50;   // sweep: no washes
       });
       gl.uniform4fv(uST, a); gl.uniform4fv(uSU, b);
     }
@@ -282,6 +293,7 @@
     var ready = false, t0 = 0, raf = 0, last = 0, vis = true, kStart = 0;
     cv.style.cssText = 'position:absolute;pointer-events:none;opacity:0';
     function place() {
+      if (dead || !img.parentNode) return;
       cv.style.left = img.offsetLeft + 'px'; cv.style.top = img.offsetTop + 'px';
       cv.style.width = img.offsetWidth + 'px'; cv.style.height = img.offsetHeight + 'px';
       // render at the ring's real on-screen pixel size (page zoom and Retina included), as sharp as the image it replaces
@@ -309,8 +321,10 @@
     }
     // a breathing image (.breathe): the canvas breathes with it, in step
     function breath() { try { var a = img.getAnimations && img.getAnimations()[0], b = cv.getAnimations && cv.getAnimations()[0]; if (a && b) b.currentTime = a.currentTime; } catch (_) {} }
+    var dead = false, ro = null;   // detach(): stops this ring for good (the playground replays an intro on a fresh image)
+    img.__kbStop = function () { dead = true; if (raf) cancelAnimationFrame(raf); raf = 0; if (ro) ro.disconnect(); window.removeEventListener('pointermove', onMove); try { var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (_) {} if (cv.parentNode) cv.parentNode.removeChild(cv); };
     function frame(now) {
-      raf = 0; if (!vis || document.hidden) return;
+      raf = 0; if (dead || !vis || document.hidden) return;
       if (now - last >= 29.3) {         // capped at 30 fps; the 4 ms slack keeps timing jitter from dropping frames (a tight 32 ms cap stuttered)
         last = now;
         if (WC) {
@@ -326,24 +340,25 @@
       }
       raf = requestAnimationFrame(frame);
     }
-    function kick() { if (!raf && ready && vis && !document.hidden) raf = requestAnimationFrame(frame); }
+    function kick() { if (!dead && !raf && ready && vis && !document.hidden) raf = requestAnimationFrame(frame); }
     function start() {
-      if (ready) return;
+      if (ready || dead) return;
       if (img.classList.contains('breathe')) cv.className = 'breathe';
       var zi = getComputedStyle(img).zIndex; if (zi !== 'auto') cv.style.zIndex = zi;
       img.parentNode.insertBefore(cv, img.nextSibling); place(); upload();
       findSpots(); gl.uniform4fv(uSP, spA); gl.uniform1fv(uSR, spR);
       ready = true; t0 = performance.now(); kStart = t0;
       if (WC) {
-        blurMaps(); strokes(); var bg = paper(); gl.uniform3f(uBG, bg[0], bg[1], bg[2]);
+        if (!SWP) blurMaps(); strokes(); var bg = paper(); gl.uniform3f(uBG, bg[0], bg[1], bg[2]);
         wStart = t0; kStart = t0 + WDUR * 1000; replayKey = img.getAttribute('data-ink-replay');
         img.style.visibility = 'hidden'; cv.style.opacity = '1';
+        brushed(SWP ? (swa[0] + swa[1]) * 1000 : WDUR * 1000);
       }
       // the first frames (motion still 0) are pixel for pixel the image's last frame: swap in one step, no crossfade
       // (a fade between two layers reads as a blurry double image), then let the motion ease in
       last = 0; frame(performance.now());
       if (!WC) requestAnimationFrame(function () { requestAnimationFrame(function () { breath(); cv.style.opacity = '1'; img.style.visibility = 'hidden'; }); });
-      if (window.ResizeObserver) new ResizeObserver(place).observe(img); else window.addEventListener('resize', place);
+      if (window.ResizeObserver) (ro = new ResizeObserver(place)).observe(img); else window.addEventListener('resize', place);
       if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; kick(); }, { rootMargin: '120px 0px' }).observe(cv);
       document.addEventListener('visibilitychange', kick);
       window.addEventListener('pointermove', onMove, { passive: true });
@@ -352,6 +367,7 @@
     // The paint-in plays from the moment the image is first painted. If that happened before this script ran, find
     // that moment: element timing (Chromium) gives it exactly; otherwise the later of image arrival and first paint.
     var loadedAt = 0;
+    function brushed(ms) { setTimeout(function () { if (!dead) document.documentElement.classList.add('kb-brushed'); }, Math.max(0, ms)); }
     function shownAt(cb) {
       if (loadedAt) return cb(loadedAt);
       var seen = 0, po = null;   // earliest paint of this image (it can be reported again later; the first one is when the animation starts)
@@ -377,16 +393,18 @@
         return io.observe(img);
       }
       if (WC) return (src.decode ? src.decode() : Promise.resolve()).then(start, bail);
+      // the image itself is the still (no paint-in animation, e.g. on a slow connection): life starts after half a second
+      var still = img.getAttribute('data-ink-src') && img.getAttribute('src') === img.getAttribute('data-ink-src');
       shownAt(function (base) {
-        var end = base + 2200;   // 60 frames x 34 ms, plus a small margin
+        var end = base + (still ? 500 : 2200);   // 60 frames x 34 ms, plus a small margin
         // tell the page the brush has been painted (the hero line's sheen waits for it)
-        setTimeout(function () { document.documentElement.classList.add('kb-brushed'); }, Math.max(0, end - performance.now()));
+        brushed(end - performance.now());
         (src.decode ? src.decode() : Promise.resolve()).then(function () { setTimeout(start, Math.max(0, end - performance.now())); }, function () {});
       });
     };
     if (img.complete) go(); else img.addEventListener('load', function () { loadedAt = performance.now(); go(); }, { once: true });
   }
-  window.KBHeroInk = { attach: attach };
+  window.KBHeroInk = { attach: attach, detach: function (img) { if (img && img.__kbStop) img.__kbStop(); } };
   var auto = function () { document.querySelectorAll('.top-img-2, img[data-ink-mode]').forEach(function (el) { attach(el); }); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', auto); else auto();
 })();
