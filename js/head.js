@@ -12,6 +12,16 @@
   })();
 ;
 window.KB_SITE = true;
+// The hero brush (circle-paint.webp, an animation of 60 frames) stays hidden until the whole file has arrived, so it plays
+// from the first frame at full speed instead of creeping along with the download. css/book.css: html.kb-ringwait.
+(function () {
+  var h = document.documentElement; h.classList.add('kb-ringwait');
+  function show() { h.classList.remove('kb-ringwait'); }
+  document.addEventListener('load', function (e) { if (e.target && e.target.classList && e.target.classList.contains('top-img-2')) show(); }, true);
+  document.addEventListener('error', function (e) { if (e.target && e.target.classList && e.target.classList.contains('top-img-2')) show(); }, true);
+  document.addEventListener('DOMContentLoaded', function () { var i = document.querySelector('.top-img-2'); if (!i || i.complete) show(); });
+  setTimeout(show, 8000);   /* never leave the hero without its ring */
+})();
 ;
 /* hello, developer */
 (function(){try{console.log("%c"+"                     .-'''''''''''''-.\n                 .-'                   '-.\n               .'                         '.\n              /       .-.          .-.      \\\n             /       ( o )        ( o )      \\\n            |         '-'          '-'        |\n            |                                 |\n            |     \\                     /     |\n             \\     '.                 .'     /\n              \\      '-._         _.-'      /\n               '.        '''''''''        .'\n                 '-.                   .-'\n                    '-.._____________..-'\n\n          Thanks for the interest in the code.\n          The animations are great, right?","font:600 13px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#F57106");}catch(e){}})();

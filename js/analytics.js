@@ -15,7 +15,7 @@
 
    Browsers that send Do Not Track or Global Privacy Control are not counted, and nothing runs outside the two live
    domains (local copies, the design canvas, previews). The library is loaded only after the page has finished
-   loading, so it never slows the page down. */
+   loading and the hero brush has played, when the browser is idle, so it never slows the page down. */
 (function () {
   var TOKEN = 'phc_nRJkcQFPz3JnmNxn8vhabF49S9v6dtYPbjqffFfvbyjB';
   var HOST = 'https://eu.i.posthog.com';
@@ -59,8 +59,12 @@
     };
     document.head.appendChild(s);
   }
-  if (document.readyState === 'complete') setTimeout(load, 300);
-  else window.addEventListener('load', function () { setTimeout(load, 300); });
+  /* after the page has loaded and the hero brush has played (about 3.5 s), when the browser is idle */
+  function later() {
+    var wait = Math.max(300, 3500 - performance.now());
+    setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(load, { timeout: 3000 }); else load(); }, wait);
+  }
+  if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
 
   function txt(root, sel) { var el = root.querySelector(sel); return el ? el.textContent.trim() : ''; }
   document.addEventListener('click', function (e) {

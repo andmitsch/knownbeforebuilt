@@ -78,6 +78,10 @@
   // as the template, strips the binding attributes from the live copy, then renders over it: Preact reuses the
   // existing elements, so nothing is rebuilt or shifts. A <template id> can still be passed instead of null.
   function strip(root) {
+    // the <sc-if>/<sc-for> markers themselves go: they are only template structure, and left in place they make Preact
+    // rebuild the element after them (which restarted the hero brush). What a true condition shows is rendered anew.
+    var marks = root.querySelectorAll('sc-if, sc-for');
+    for (var m = 0; m < marks.length; m++) if (marks[m].parentNode) marks[m].parentNode.removeChild(marks[m]);
     var els = root.querySelectorAll('*');
     for (var i = 0; i < els.length; i++) {
       var el = els[i], names = [];

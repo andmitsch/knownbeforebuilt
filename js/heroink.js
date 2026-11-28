@@ -277,7 +277,8 @@
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
     var src = new Image(); src.decoding = 'async';
-    src.src = staticSrc || img.getAttribute('data-ink-src') || (GLI ? img.currentSrc || img.src : img.src.replace('circle-paint', 'circle-static'));
+    // fetched when it is needed (go(), below), so it does not compete with the brush animation while that downloads
+    function fetchStill() { if (!src.src) src.src = staticSrc || img.getAttribute('data-ink-src') || (GLI ? img.currentSrc || img.src : img.src.replace('circle-paint', 'circle-static')); }
     var ready = false, t0 = 0, raf = 0, last = 0, vis = true, kStart = 0;
     cv.style.cssText = 'position:absolute;pointer-events:none;opacity:0';
     function place() {
@@ -368,6 +369,7 @@
       }, 300);
     }
     var go = function () {
+      fetchStill();
       if (GLI) {   // nothing to wait for; the GL layer is set up once the brush comes near the viewport
         var begin = function () { (src.decode ? src.decode() : Promise.resolve()).then(start, function () {}); };
         if (!('IntersectionObserver' in window)) return begin();
