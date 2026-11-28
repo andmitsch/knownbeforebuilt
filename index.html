@@ -90,7 +90,6 @@
 }
 </script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/circle-paint.webp" as="image" fetchpriority="high">
 <link rel="preload" href="fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -127,7 +126,7 @@
 <div class="top-box">
 <sc-if value="{{motionOn}}" hint-placeholder-val="{{ true }}" hidden></sc-if>
 <sc-if value="{{motionOff}}" hint-placeholder-val="{{ false }}" hidden><img loading="lazy" src="assets/circle-static.webp" alt="" class="top-img"></sc-if>
-<img src="assets/circle-paint.webp" data-ink-src="assets/circle-static.webp" alt="" elementtiming="hero-ring" fetchpriority="high" class="top-img-2"></div>
+<img src="assets/circle-static.webp" data-ink-src="assets/circle-static.webp" data-ink-intro="sweep" data-ink-sweep="0.15 1.3 1 1.3" alt="" elementtiming="hero-ring" fetchpriority="high" class="top-img-2"></div>
 
 <div class="top-copy">
 <h1 class="top-h">Innovation, minus the theater. <span class="top-h-o">De‑risk your product bets.</span></h1>
