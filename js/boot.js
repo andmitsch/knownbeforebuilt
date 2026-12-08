@@ -4,7 +4,7 @@ window.KBB_PROPS = { showPlaceholders: false };
   // The design is drawn at 1440 px. Wider screens centre it; narrower ones scale it down. Phones use the kb-m layout instead.
   var page = document.getElementById('kb-page');
   function fit() {
-    var z = (window.KB_TOUCH || window.KB_M) ? 1 : Math.min(1, document.documentElement.clientWidth / 1440);
+    var z = window.KB_M ? 1 : Math.min(1, document.documentElement.clientWidth / 1440);   // tablets: 1440 px wide, so 1
     document.documentElement.style.setProperty('--kb-zoom', String(z));   // set first in js/head.js; kept up to date on resize
   }
   fit(); window.addEventListener('resize', fit);
