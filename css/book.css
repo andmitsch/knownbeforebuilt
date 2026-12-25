@@ -120,7 +120,19 @@ html.kbgrabbing,html.kbgrabbing *{cursor:grabbing!important}
 .kbph,.kbfig{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;border:1px dashed rgba(17,17,17,.35);font:500 1em/1.4 'Hanken Grotesk',sans-serif;color:#5E5954;padding:1em}
 .kbfol{font:var(--bodoni-w) .9em/1 'Bodoni Moda',serif;color:#5E5954}
 .kbzoom{position:fixed;inset:0;z-index:50;background:rgba(236,232,229,0);display:flex;align-items:center;justify-content:center;cursor:zoom-out}
-.kbspreadbig{height:min(92vh,1300px);max-width:96vw;perspective:2400px}
+/* the opened book fills the window, height or width, whichever runs out first. vh and vw are divided by --kb-zoom because
+   the page itself is scaled below 1440 px and would otherwise shrink the book a second time */
+.kbzoom{--kbz-w:calc(100vw / var(--kb-zoom,1));--kbz-h:calc(100vh / var(--kb-zoom,1));--kbz-foot:0px}
+.kbspreadbig{box-sizing:border-box;flex:none;width:min(calc(var(--kbz-w) - 48px),calc((var(--kbz-h) - 28px - var(--kbz-foot)) * 1.242),2560px);height:auto;margin-bottom:var(--kbz-foot);perspective:2400px}
+/* "Get the Book" beside the opened book, bottom right, five seconds after it has opened (js/main2.js hides it on closing) */
+.kbzoomcta{position:absolute;right:28px;bottom:28px;cursor:default;visibility:hidden;opacity:0;animation:kbzoomcta .7s cubic-bezier(.22,1,.36,1) 5.8s forwards}
+.kbzoomcta a{display:flex;align-items:center;height:52px;padding:0 24px;background:#F57106;color:#FFFFFF;text-decoration:none;font:700 17px/1 'Hanken Grotesk',sans-serif;letter-spacing:.01em;border-radius:2px;white-space:nowrap}
+.kbzoomcta a:focus-visible{outline:2px solid #111111;outline-offset:4px}
+.kbclosing .kbzoomcta{animation:none;visibility:hidden}
+@keyframes kbzoomcta{from{visibility:visible;opacity:0;transform:translateY(16px)}to{visibility:visible;opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.kbzoomcta{animation-duration:.01s}}
+/* windows too square for a button beside the book: it gets a strip below */
+@media (max-aspect-ratio:43/25){.kbzoom{--kbz-foot:76px}.kbzoomcta{bottom:16px}}
 .kbspreadbig{transform-origin:50% 50%;will-change:transform}
 .kbspreadbig .kbpgL{transform:rotateY(var(--ang,3deg))}
 .kbspreadbig .kbpgR{transform:rotateY(calc(-1 * var(--ang,3deg)))}
@@ -620,7 +632,17 @@ html.kb-m .book-figure{position:relative;left:auto;top:auto;width:auto;margin-to
 html.kb-m .kbspreadbtn{width:100%}
 html.kb-m .book-box-5{width:100%}
 html.kb-m .book-box-6{width:88%}
-html.kb-m .kbspreadbig{height:auto;width:96vw;max-width:none}
+/* opened on a phone: one page below the other at full width, to scroll; the wide print margins are cropped so the text gets larger */
+html.kb-m .kbzoom{display:block;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+html.kb-m .kbspreadbig{display:block;width:100%;aspect-ratio:auto;margin:0;padding:64px 8px 96px;perspective:none}
+html.kb-m .kbspreadbig .kbpg{transform:none;aspect-ratio:1077/1939;margin:0 0 10px;border-radius:3px;box-shadow:0 10px 26px -12px rgba(46,33,24,.35)}
+html.kb-m .kbspreadbig .kbpgimg::after{display:none}
+html.kb-m .kbspreadbig .kbpgimg img{inset:auto;left:-9.5%;top:-2.6%;width:119%;height:auto;max-width:none}
+html.kb-m .kbzoomcta{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+html.kb-m .kbzoomcta a{box-shadow:0 8px 22px -8px rgba(46,33,24,.5)}
+.kbzoomx{display:none}
+html.kb-m .kbzoomx{all:unset;position:fixed;z-index:2;right:12px;top:calc(10px + env(safe-area-inset-top,0px));display:flex;align-items:center;height:44px;padding:0 18px;border:1.5px solid #111111;border-radius:999px;background:#ECE8E5;font:600 14px/1 'Hanken Grotesk',sans-serif;cursor:pointer}
+html.kb-m .kbzoomx:focus-visible{outline:2px solid #111111;outline-offset:3px}
 
 /* author */
 html.kb-m .author-section{height:auto;padding:24px 20px 0}
