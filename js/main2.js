@@ -50,6 +50,7 @@ class Component extends DCLogic {
     this.setBig = (el) => { this.zm.big = el; if (el) { el.style.opacity = '0'; this.tryOpen(); } };
     this.openSpread = () => { this.setState({ open: true, readHint: false }); };   // the 'Click the book to read' hint goes once the book has been opened
     this.closeSpread = (e) => { if (e) e.stopPropagation(); this.zoomAnim(false); };
+    this.keepOpen = (e) => { e.stopPropagation(); };   // the button in the opened book: follow the link, do not close
     this.zoomKey = (e) => { if (e.key === 'Escape') this.zoomAnim(false); };
     this.spNear = (e) => {
       const S = this.sp; if (!S.el || this.still() || (this.state && this.state.open)) return;
@@ -105,6 +106,8 @@ class Component extends DCLogic {
     const Z = this.zm; const big = Z.big, ov = Z.ov, small = this.sp.el;
     if (!big || !ov) { if (!opening) this.setState({ open: false }); return; }
     if (!opening && Z.closing) return; Z.closing = !opening;
+    if (!opening) ov.classList.add('kbclosing');
+    if (window.KB_M && !this.still()) return this.zoomPhone(opening);
     const br = big.getBoundingClientRect(); const sr = small ? small.getBoundingClientRect() : null;
     const cur = big.style.transform; big.style.transform = 'none'; const nat = big.getBoundingClientRect(); big.style.transform = cur;
     let dx = 0, dy = 0, s = 0.35;
@@ -128,6 +131,19 @@ class Component extends DCLogic {
       ov.style.background = 'rgba(236,232,229,' + (0.96 * Math.min(1, k * 1.2)).toFixed(3) + ')';
       if (x < 1) Z.raf = requestAnimationFrame(step);
       else { Z.raf = 0; if (!opening) { if (small) small.style.opacity = ''; Z.closing = false; Z.started = null; Z.big = null; Z.ov = null; this.setState({ open: false }); } }
+    };
+    step(t0);
+  }
+  // phones: the pages are stacked, so they rise and fade in instead of growing out of the small book
+  zoomPhone(opening) {
+    const Z = this.zm, big = Z.big, ov = Z.ov; const t0 = performance.now(), D = opening ? 520 : 260;
+    cancelAnimationFrame(Z.raf);
+    const step = (now) => {
+      const x = Math.max(0, Math.min(1, (now - t0) / D)); const k = opening ? 1 - Math.pow(1 - x, 3) : 1 - x;
+      big.style.opacity = k.toFixed(3); big.style.transform = k < 1 ? 'translateY(' + ((1 - k) * 48).toFixed(1) + 'px)' : 'none';
+      ov.style.background = 'rgba(236,232,229,' + (0.98 * k).toFixed(3) + ')';
+      if (x < 1) Z.raf = requestAnimationFrame(step);
+      else { Z.raf = 0; if (!opening) { Z.closing = false; Z.started = null; Z.big = null; Z.ov = null; this.setState({ open: false }); } }
     };
     step(t0);
   }
@@ -381,7 +397,7 @@ void main(){
     return { fxRef: this.fxRef,
       rootClass: [ph ? "" : "hide-ph", motion ? "" : "still"].join(" ").trim(),
       chapters, setAcc: this.setAcc, setPortrait: this.setPortrait, setCirc: this.setCirc, setQuote: this.setQuote, setMailRow: this.setMailRow, setWays: this.setWays, setRipCv: this.setRipCv, setBig: this.setBig, spreadOpen: open, hintClass: (this.state && this.state.readHint === false) ? 'book-label-8 kb-gone' : 'book-label-8', setSpread: this.setSpread, setSpreadShadow: this.setSpreadShadow, setZoom: this.setZoom,
-      openSpread: this.openSpread, closeSpread: this.closeSpread, zoomKey: this.zoomKey, spNear: this.spNear, spFar: this.spFar
+      openSpread: this.openSpread, closeSpread: this.closeSpread, keepOpen: this.keepOpen, zoomKey: this.zoomKey, spNear: this.spNear, spFar: this.spFar
     };
   }
 }
