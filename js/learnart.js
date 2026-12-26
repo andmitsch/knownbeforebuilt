@@ -1,4 +1,4 @@
-// Six moving line pieces for "What you will learn". Drawn live on a canvas, nothing to download.
+// Six moving line pieces for "What you will get". Drawn live on a canvas, nothing to download.
 // Used by index.html (canvas data-art). Same grammar everywhere: many fine ink lines are the situation, the one orange element is what the book is about.
 (function () {
   var TAU = Math.PI * 2;
@@ -37,30 +37,30 @@
       for (k = 0; k < G; k++) gate(k, false);
       function Y(q, x) { var f = x / w, y = cy + q.o * R * 1.06 * (1 - .1 * f) + Math.sin(f * 5 + t * q.v + q.a) * 2.6 * s; if (hs) { var a = x - mo.hx, b = y - mo.hy; y += hs * 15 * s * b / (Math.abs(b) + 7 * s) * Math.exp(-(a * a) / (2600 * s * s) - b * b / (1500 * s * s)); } return y; }
       for (i = 0; i < T.length; i++) { var q = T[i], hit = 99, me = i === hero; for (k = 0; k < G && !me; k++) if (Math.abs(q.o) * R * 1.02 > ap(k)) { hit = k; break; } if (!me && hit === 99) hit = 8;
-        var xe = me ? w * .955 : X(hit), n = Math.max(6, Math.round(xe / w * 34)), z; g.beginPath(); for (k = 0; k <= n; k++) { z = xe * k / n; k ? g.lineTo(z, Y(q, z)) : g.moveTo(z, Y(q, z)); }
+        var xf = me ? w * .955 : X(hit), lm = w * Math.max(0, (mo.it - (me ? .3 : .15 + q.d * .7)) / 2.3); if (!lm) continue; var xe = Math.min(xf, lm), n = Math.max(6, Math.round(xe / w * 34)), z; g.beginPath(); for (k = 0; k <= n; k++) { z = xe * k / n; k ? g.lineTo(z, Y(q, z)) : g.moveTo(z, Y(q, z)); }
         if (me) { g.strokeStyle = 'rgba(' + p.o + ',.18)'; g.lineWidth = 9 * s; g.stroke(); g.strokeStyle = 'rgb(' + p.o + ')'; g.lineWidth = 2.8 * s; g.stroke(); } else { g.strokeStyle = 'rgba(' + p.i + ',.36)'; g.lineWidth = .8 * s; g.stroke();
           g.fillStyle = 'rgba(' + p.i + ',.85)'; g.beginPath(); g.arc(xe, Y(q, xe), 1.7 * s, 0, TAU); g.fill(); }
         var f = (t * .11 * q.v + q.d) % 1, px = f * w; if (px < xe) { g.fillStyle = me ? 'rgb(' + p.o + ')' : 'rgba(' + p.i + ',.9)'; g.beginPath(); g.arc(px, Y(q, px), (me ? 4 : 1.5) * s, 0, TAU); g.fill(); }
-        else if (!me && px < xe + 26 * s) { var fa = 1 - (px - xe) / (26 * s); g.strokeStyle = 'rgba(' + p.i + ',' + .7 * fa + ')'; g.lineWidth = s; g.beginPath(); g.arc(xe, Y(q, xe), (1 - fa) * 8 * s, 0, TAU); g.stroke(); } }
+        else if (!me && xe === xf && px < xe + 26 * s) { var fa = 1 - (px - xe) / (26 * s); g.strokeStyle = 'rgba(' + p.i + ',' + .7 * fa + ')'; g.lineWidth = s; g.beginPath(); g.arc(xe, Y(q, xe), (1 - fa) * 8 * s, 0, TAU); g.stroke(); } }
       for (k = 0; k < G; k++) gate(k, true);
-      g.fillStyle = 'rgb(' + p.o + ')'; g.beginPath(); g.arc(w * .955, Y(T[hero], w * .955), (6.5 + Math.sin(t * 2.4)) * s, 0, TAU); g.fill(); }; })();
+      var hx = Math.min(.955, Math.max(0, (mo.it - .3) / 2.3)) * w; if (hx) { g.fillStyle = 'rgb(' + p.o + ')'; g.beginPath(); g.arc(hx, Y(T[hero], hx), (6.5 + Math.sin(t * 2.4)) * s, 0, TAU); g.fill(); } }; })();
 
   // 4 · sounding the depth: a small part shows, the rest is measured slice by slice
-  A.cost = function (g, w, h, t, p, mo) { var SH = g.canvas.hasAttribute('data-shades') && ['249,211,176', '248,182,127', '247,151,72', '245,113,6'], sh,  hs = hov(mo), s = Math.min(w / 440, h / 330), cx = w * .5, wl = h * .285, rot = t * .22, N = 48, i, k, ping = (t * .2) % 1.35, dt = mo.dt || 0;
+  A.cost = function (g, w, h, t, p, mo) { var SH = g.canvas.hasAttribute('data-shades') && ['249,211,176', '248,182,127', '247,151,72', '245,113,6'], sh,  hs = hov(mo), s = Math.min(w / 440, h / 460), cx = w * .5, wl = h * .285, rot = t * .22, N = 48, i, k, ping = (t * .2) % 1.35, dt = mo.dt || 0;
     if (mo.ra === undefined) { mo.ra = mo.rv = 0; } if (mo.on && mo.lx !== undefined && dt) mo.rv += Math.max(-2, Math.min(2, (mo.hx - mo.lx) * .011)); mo.lx = mo.on ? mo.hx : undefined; mo.rv *= Math.exp(-dt * 1.9); mo.ra += mo.rv * dt; rot += mo.ra;
-    var deep = Math.max(0, Math.min(1, (mo.hy - wl) / (h * .635)));
+    var deep = Math.max(0, Math.min(1, (mo.hy - wl) / (h * .635))), rv = (mo.it - .4) / 2.4, fa;
     function rad(d) { return d < 0 ? 62 * Math.pow(1 + d, .9) * s : (72 + 74 * Math.sin(Math.min(1, d * 1.08 + .04) * Math.PI * .94) - 26 * d * d) * s * (1 - Math.pow(d, 9)); }
     function water(a0, a1, f) { for (var m = 1; m < 8; m++) { var rp = (m + (t * .3) % 1) * 32 * s + 40 * s; g.strokeStyle = 'rgba(' + p.i + ',' + f * (1 - m / 8.6) * Math.min(1, m - 1 + (t * .3) % 1) + ')'; g.lineWidth = (f > .4 ? 1.15 : .8) * s; g.beginPath(); g.ellipse(cx, wl, rp, rp * .2, 0, a0, a1); g.stroke(); } }
     water(Math.PI, TAU, .3);
-    for (i = N; i >= -15; i--) { if (i === -1) { var wg = g.createRadialGradient(cx, wl, 60 * s, cx, wl, 250 * s); wg.addColorStop(0, SH ? 'rgba(20,18,16,.5)' : p.wa); wg.addColorStop(1, p.w0); g.fillStyle = wg; g.beginPath(); g.ellipse(cx, wl, 250 * s, 50 * s, 0, 0, TAU); g.fill(); water(0, Math.PI, .75); } var up = i < 0, d = up ? i / 15 : i / N, y = up ? wl + d * 62 * s : wl + d * h * .635, R = rad(d), lit = up ? 0 : Math.max((1 - hs) * Math.max(0, 1 - Math.abs(d - ping) * 7), hs * Math.max(0, 1 - Math.abs(d - deep) * 6) * 1.35);
+    for (i = N; i >= -15; i--) { if (i === -1) { var wg = g.createRadialGradient(cx, wl, 60 * s, cx, wl, 250 * s); wg.addColorStop(0, SH ? 'rgba(20,18,16,.5)' : p.wa); wg.addColorStop(1, p.w0); g.fillStyle = wg; g.beginPath(); g.ellipse(cx, wl, 250 * s, 50 * s, 0, 0, TAU); g.fill(); water(0, Math.PI, .75); } var up = i < 0, d = up ? i / 15 : i / N, y = up ? wl + d * 62 * s : wl + d * h * .635, R = rad(d); fa = up ? 1 : Math.max(0, Math.min(1, (rv - d) * 14)); if (!fa) continue; var lit = up ? 0 : Math.max((1 - hs) * Math.max(0, 1 - Math.abs(d - ping) * 7), hs * Math.max(0, 1 - Math.abs(d - deep) * 6) * 1.35, rv < 1.2 ? 1 - Math.abs(rv - d) * 9 : 0);
       g.beginPath(); for (k = 0; k <= 52; k++) { var a = k / 52 * TAU, q = a + rot, f = 1 + .13 * Math.sin(q * 3 + d * 3.1) + .075 * Math.sin(q * 5 - d * 6) + .04 * Math.sin(q * 11 + d * 13), X = cx + Math.cos(a) * R * f, Y = y + Math.sin(a) * R * f * .17; k ? g.lineTo(X, Y) : g.moveTo(X, Y); } g.closePath();
-      if (up) { g.fillStyle = p.bg; g.fill(); g.strokeStyle = 'rgba(' + p.i + ',.92)'; g.lineWidth = 1.05 * s; } else { g.fillStyle = p.bg; g.globalAlpha = .55; g.fill(); g.globalAlpha = 1; sh = SH && SH[Math.min(3, Math.floor(d * 4))]; if (SH) { if (i === 12 || i === 24 || i === 36) continue; g.fillStyle = 'rgba(' + sh + ',.17)'; g.fill(); } g.strokeStyle = 'rgba(' + (sh || p.o) + ',' + (SH ? Math.min(1, i % 12 === 1 || i % 12 === 11 ? 1 : .74 + .3 * lit) : .34 + .3 * d + .5 * lit) + ')'; g.lineWidth = (SH ? 1.05 : .9) * s + (SH ? .9 : 1.5) * lit * s; } g.stroke(); }
+      if (up) { g.fillStyle = p.bg; g.fill(); g.strokeStyle = 'rgba(' + p.i + ',.92)'; g.lineWidth = 1.05 * s; } else { g.fillStyle = p.bg; g.globalAlpha = .55 * fa; g.fill(); g.globalAlpha = fa; sh = SH && SH[Math.min(3, Math.floor(d * 4))]; if (SH) { if (i === 12 || i === 24 || i === 36) { g.globalAlpha = 1; continue; } g.fillStyle = 'rgba(' + sh + ',.17)'; g.fill(); } g.strokeStyle = 'rgba(' + (sh || p.o) + ',' + (SH ? Math.min(1, i % 12 === 1 || i % 12 === 11 ? 1 : .74 + .3 * lit) : .34 + .3 * d + .5 * lit) + ')'; g.lineWidth = (SH ? 1.05 : .9) * s + (SH ? .9 : 1.5) * lit * s; } g.stroke(); g.globalAlpha = 1; }
     };
 
   // 6 · twenty-four straight lines, bent by something that sits between you and the facts
   A.bias = function (g, w, h, t, p, m) { var s = Math.min(w / 460, h / 330), R = 44 * s, cx = w * (.5 + .27 * Math.sin(t * .31)), cy = h * (.5 + .2 * Math.sin(t * .47 + 1)), N = 24, i, k;
     follow(m, m.on ? m.x : cx, m.on ? m.y : cy); cx = m.px; cy = m.py;
-    var bdt = m.dt || 0, op = 1; if (m.bn === undefined) { m.bn = 6; m.bt = -1; } if (!m.snap) { m.bn -= bdt; if (m.bn <= 0 && m.bt < 0) { m.bt = 0; m.bn = Math.random() < .1 ? .42 : 9 + Math.random() * 9; } if (m.bt >= 0) { m.bt += bdt; op = m.bt < .11 ? 1 - ease(m.bt / .11) : m.bt < .15 ? 0 : ease((m.bt - .15) / .23); if (m.bt > .38) { m.bt = -1; op = 1; } } }
+    var bdt = m.dt || 0, op = 1; if (m.bn === undefined) { m.bn = 6; m.bt = -1; } if (!m.snap) { m.bn -= bdt; if (m.bn <= 0 && m.bt < 0) { m.bt = 0; m.bn = Math.random() < .1 ? .42 : 9 + Math.random() * 9; } if (m.bt >= 0) { m.bt += bdt; op = m.bt < .11 ? 1 - ease(m.bt / .11) : m.bt < .15 ? 0 : ease((m.bt - .15) / .23); if (m.bt > .38) { m.bt = -1; op = 1; } } } op = Math.min(op, ease((m.it - .35) / .8));
     var up = [], lo = [];   // the two lids: the innermost line above and below the ball
     function lid(z, k, y0, d) { return op === 1 ? y0 + z : y0 + z * op + (1 - op) * R * .42 * E[k] * Math.exp(-d * d / (R * R * 3.6)); }   // closed, the lines rest in a soft curve
     var M = 56, S = M + 1, key = Math.round(w) + 'x' + Math.round(h), st = m.st, fresh = !st || st.key !== key || m.snap, dt = m.dt || 0;
@@ -130,7 +130,7 @@
         b.n = 0; if (!b.out) B.forEach(function (q) { if (q.hit && !q.lost) b.n++; }); b.v += ((aim(b.n) - b.th) * 7.2 - b.v * 2.5) * H; b.th = Math.max(-.42, Math.min(.42, b.th + b.v * H)); }
       b.B = B.filter(function (q) { return q.y > -260; }); }
     return function (g, w, h, t, p, mo) { var hs = hov(mo), s = Math.min(w / 460, h / 330), dt = mo.dt || 0, i, k, b = mo.b;
-      if (!b || mo.snap) b = mo.b = { B: mo.snap ? SLOT.slice(0, 9).map(function (q) { return { x: q[0], y: q[1], ox: q[0], oy: q[1], a: 0, hit: true }; }) : [], th: mo.snap ? 0 : aim(0), v: 0, n: 0, wait: 1, hold: 0, al: 1, bx: 0, bv: 0 };
+      if (!b || mo.snap) b = mo.b = { B: mo.snap ? SLOT.slice(0, 9).map(function (q) { return { x: q[0], y: q[1], ox: q[0], oy: q[1], a: 0, hit: true }; }) : [], th: mo.snap ? 0 : aim(0), v: 0, n: 0, wait: .5, hold: 0, al: 1, bx: 0, bv: 0 };
       if (!hs || b.cx === undefined) { b.cx = mo.x || 0; b.cy = mo.y || 0; } var cq = 1 - Math.exp(-dt * 30); b.cvx = (b.cvx || 0) * .55 + (mo.x - b.cx) * cq / Math.max(dt, .004) / s * .45 || 0; b.cvy = (b.cvy || 0) * .55 - (mo.y - b.cy) * cq / Math.max(dt, .004) / s * .45 || 0; b.cx += (mo.x - b.cx) * cq || 0; b.cy += (mo.y - b.cy) * cq || 0; var mx = (b.cx - w / 2) / s, my = (b.cy - h * .25) / s, cur = function (sg) { return { x: mx - sg * 150 * Math.cos(b.th), y: -sg * 150 * Math.sin(b.th) + 96 - my, r: 2.5, vx: b.cvx || 0, vy: b.cvy || 0 }; };
       if (!mo.snap) sim(b, dt, h * .25 / s - 150 * Math.sin(b.th) + 96 + 2 * r, hs > .05 && mo.on ? cur(1) : null);
       // the big one, the pain of changing, only rolls a little and comes back
@@ -154,21 +154,24 @@ b.B.forEach(function (q) { var al = Math.max(0, b.al) * (q.lost ? Math.max(0, 1 
   var REST = { balance: 14.5, eddies: 6.6, field: 14.2, test: 3, cost: 2.6, bias: 6 }, still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function tone(c) { return c.closest('[data-mix]').getAttribute('data-mix'); }
   var Q = 2, slow = 0;
-  function Piece(c) { var g = c.getContext('2d'), k = c.getAttribute('data-art'), me = { vis: false, t: k === 'field' ? 4 : 1, m: { on: false } };
+  function Piece(c) { var g = c.getContext('2d'), k = c.getAttribute('data-art'), free = still || c.hasAttribute('data-shades'), me = { vis: false, go: free, t: free ? 1 : 0, m: { on: false, it: free ? 99 : 0 } };
     me.draw = function () { var w = c.clientWidth, h = c.clientHeight; if (!w || !h) return; var r = Math.max(1, Math.min(Q, devicePixelRatio || 1)); var W = Math.round(w * r), H = Math.round(h * r); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
       g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h); g.lineCap = 'butt'; g.lineJoin = 'round'; A[k](g, w, h, me.t, PAL[tone(c)], me.m); };
     var host = c.closest('.art-host') || c; host.addEventListener('pointermove', function (e) { if (e.pointerType === 'touch') return; var r = c.getBoundingClientRect(), z = r.width / c.clientWidth; me.m.x = (e.clientX - r.left) / z; me.m.y = (e.clientY - r.top) / z; me.m.on = me.m.y > 0 && me.m.y < c.clientHeight; }); host.addEventListener('pointerleave', function () { me.m.on = false;});
     return me; }
   var L = [], raf = 0, last = 0;
-  function tick(n) { raf = 0; var ms = n - last, dt = Math.min(.05, ms / 1000); last = n; slow = ms > 24 && ms < 200 ? slow + 1 : Math.max(0, slow - .5); if (slow > 25 && Q > 1) { Q = Q > 1.5 ? 1.5 : 1; slow = 0; } var any = false; L.forEach(function (x) { if (!x.vis) return; any = true; x.t += dt; x.m.dt = dt; x.draw(); }); if (any && !document.hidden) raf = requestAnimationFrame(tick); }
+  function tick(n) { raf = 0; var ms = n - last, dt = Math.min(.05, ms / 1000); last = n; slow = ms > 24 && ms < 200 ? slow + 1 : Math.max(0, slow - .5); if (slow > 25 && Q > 1) { Q = Q > 1.5 ? 1.5 : 1; slow = 0; } var any = false; L.forEach(function (x) { if (!x.vis || !x.go) return; any = true; x.t += dt; x.m.it += dt; x.m.dt = dt; x.draw(); }); if (any && !document.hidden) raf = requestAnimationFrame(tick); }
   function kick() { if (!raf && !still) { last = performance.now(); raf = requestAnimationFrame(tick); } }
   function start() {
     L = [].map.call(document.querySelectorAll('canvas[data-art]'), function (c) { var x = Piece(c); x.c = c; x.m.snap = still; if (still) x.t = REST[c.getAttribute('data-art')]; return x; });
     if (!L.length) return;
     // a drawing only runs while it is on screen
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { L.forEach(function (x) { if (x.c === e.target) { x.vis = e.isIntersecting; if (x.vis) { x.draw(); kick(); } } }); }); }, { rootMargin: '60px' });
-    L.forEach(function (x) { io.observe(x.c); }); document.addEventListener('visibilitychange', kick);
-    if (still) addEventListener('resize', function () { L.forEach(function (x) { if (x.vis) x.draw(); }); });
+    // the first start: a tile holds its start frame until most of it is in view for a moment
+    var first = new IntersectionObserver(function (es) { es.forEach(function (e) { L.forEach(function (x) { if (x.c !== e.target || x.go) return; var full = e.isIntersecting && (e.intersectionRatio >= .6 || e.intersectionRect.height > innerHeight * .5);
+      if (!full) { clearTimeout(x.w); x.w = 0; } else if (!x.w) x.w = setTimeout(function () { x.go = true; first.unobserve(x.c); kick(); }, 200); }); }); }, { root: document, rootMargin: '0px 0px -15% 0px', threshold: [0, .2, .4, .6, .8, 1] });
+    L.forEach(function (x) { io.observe(x.c); if (!x.go) first.observe(x.c); }); document.addEventListener('visibilitychange', kick);
+    addEventListener('resize', function () { L.forEach(function (x) { if (x.vis && (still || !x.go)) x.draw(); }); });
   }
   if (document.readyState === 'complete') start(); else addEventListener('load', start);
 })();
