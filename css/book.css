@@ -690,6 +690,7 @@ html.kb-m .learn-sub{margin-top:14px;font-size:26px}
 html.kb-m .learn{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:none;gap:12px}
 html.kb-m .learn li{grid-area:auto;height:440px;border-radius:16px}
 html.kb-m .learn :is(.l-value,.l-cost,.l-anti){height:500px}
+html.kb-m .learn .l-cost{height:580px}
 html.kb-m .learn .learn-t{flex-direction:column;align-items:flex-start;gap:12px;padding:8px 20px 22px}
 html.kb-m .learn .learn-n{font-size:140px}
 html.kb-m .learn h3{margin-top:0;font-size:min(9.6vw,38px);white-space:normal}
@@ -750,8 +751,8 @@ html:not(.kb-m) .section-box-4{margin-top:26px}html:not(.kb-m) .section-text-3{f
 .c-line{position:absolute;right:0;top:30px;width:440px;height:500px}.c-line canvas{display:block;width:100%;height:100%}
 .c-tag{position:absolute;left:338px;top:372px;margin:0;display:flex;align-items:center;font:400 27px/1 'Instrument Serif',serif;color:#E9E1D9}.c-tag::before{content:"";width:38px;height:1px;margin-right:11px;background:#A79D94}.c-tag sub{align-self:flex-end;font-size:.64em;line-height:.9}
 html.kb-m .vw-h{font-size:min(9.6vw,44px)}html.kb-m .vw .vw-h{font-size:min(8.6vw,38px)}html.kb-m .vw-s{margin-top:12px;font-size:25px}html.kb-m .vw .vw-s{font-size:23px;margin-bottom:6px}
-html.kb-m .section-section-3{margin:30px 14px 56px;padding:272px 20px 34px;border-radius:16px}
-html.kb-m .c-line{left:0;right:0;top:10px;width:100%;height:256px}html.kb-m .c-tag{left:calc(50% + 58px);top:190px;font-size:22px}html.kb-m .c-tag::before{width:26px;margin-right:8px}
+html.kb-m .section-section-3{margin:30px 14px 56px;padding:346px 20px 34px;border-radius:16px}
+html.kb-m .c-line{left:0;right:0;top:10px;width:100%;height:330px}html.kb-m .c-tag{left:calc(50% + 58px);top:250px;font-size:22px}html.kb-m .c-tag::before{width:26px;margin-right:8px}
 html:not(.kb-m) .c-line canvas{-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%);mask-image:linear-gradient(90deg,transparent,#000 24%)}
 /* the lower half of the page ends where its content ends */
 .tpl-main2-box{height:auto}
