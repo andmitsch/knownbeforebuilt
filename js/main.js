@@ -26,9 +26,6 @@ class Component extends DCLogic {
     this.ctxs = []; this.raf = 0; this.t0 = performance.now();
     this.cvMain = null; this.cvBranch = null;
     this.diamond = null;
-    this.parts = { items: [] };
-    this.setParts = (el) => { if (!el || el === this.parts.el) return; this.parts.el = el;
-      this.parts.items = Array.from(el.children).map((s, i) => ({ s, html: s.innerHTML, len: Math.max(1, s.textContent.length), ph: i * 1.7 + Math.random() * 3, next: 1 + Math.random() * 6, start: -9, lastSwap: 0 })); };
     this.berg = { y: 0, v: 0, lastY: null };
     this.setBerg = (el) => { this.berg.el = el; }; this.setBergTip = (el) => { this.berg.tip = el; };
     this.berg.x = 0; this.berg.vx = 0; this.berg.drag = null; this.berg.mx = 0; this.berg.my = 0; this.berg.magW = 1; this.berg.dropT = -1e9;
@@ -199,30 +196,12 @@ class Component extends DCLogic {
     const still = this.isStill();
     const t = still ? 0 : (now - this.wt0) / 1000;
     const W = this.waves;
-    const vHero = this.onScreen(W.w1), vMath = this.onScreen(this.parts.el), vBerg = this.onScreen(this.berg.el), vPds = this.onScreen(W.w2);
+    const vHero = this.onScreen(W.w1), vMath = this.onScreen(this.fsg && this.fsg.els[0] && this.fsg.els[0].closest('section')), vBerg = this.onScreen(this.berg.el), vPds = this.onScreen(W.w2);
     if (!(vHero || vMath || vBerg || vPds)) { this.wraf = 0; return; }
     if (vMath) this.fsStep(now, t, still);
     if (W.w1 && vHero) W.w1.setAttribute('d', this.wavePath(15, 4.5, 820, 0.55, 2.2, 430, 0.8, t));
     if (W.w2 && vPds) { W.w2.setAttribute('d', this.wavePath(20, 8, 900, 0.32, 3, 520, 0.22, t)); W.w2.setAttribute('stroke-dashoffset', (-t * 6).toFixed(1)); }
     if (W.w3 && vPds) { W.w3.setAttribute('d', this.wavePath(20, 8, 1000, 0.26, 3, 610, 0.18, t + 7)); W.w3.setAttribute('stroke-dashoffset', (-t * 5).toFixed(1)); }
-    const P = this.parts;
-    if (P.items.length && vMath) {
-      const pool = '∑∫∂πΔ≈±×÷√∞λσμθ∈∀∃≠≤≥01·−';
-      for (const it of P.items) {
-        const s = it.s; const ph = it.ph;
-        const dx = still ? 0 : 10 * Math.sin(t * 0.22 + ph), dy = still ? 0 : 12 * Math.cos(t * 0.17 + ph * 1.3), rot = still ? 0 : 8 * Math.sin(t * 0.13 + ph * 0.7);
-        s.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) rotate(' + rot.toFixed(2) + 'deg)';
-        if (still) continue;
-        if (t > it.next) { it.start = t; it.next = t + 5 + Math.random() * 9; }
-        const age = t - it.start;
-        if (age >= 0 && age < 0.9) {
-          if (t - it.lastSwap > 0.07) { it.lastSwap = t; let str = ''; const keep = Math.floor(it.len * (age / 0.9));
-            const plain = s.dataset.plain || (s.dataset.plain = s.textContent);
-            for (let k = 0; k < it.len; k++) str += k < keep ? plain[k] : pool[Math.floor(Math.random() * pool.length)];
-            s.textContent = str; }
-        } else if (s.dataset.plain) { s.innerHTML = it.html; delete s.dataset.plain; }
-      }
-    }
     if (W.w4 && vMath) W.w4.setAttribute('d', this.wavePath(6, 2.6, 300, 0.6, 1.2, 170, 0.9, t + 3, 440));
     if (this.berg2 && vMath) {
       const b2 = still ? 0 : 3 * Math.sin(t * 0.95 + 2) + 1.1 * Math.sin(t * 2.3);
@@ -746,7 +725,7 @@ void main(){
     return { fxRef: this.fxRef,
       rootClass: [ph ? "" : "hide-ph", motion ? "" : "still"].join(" ").trim(),
       motionOn: motion, motionOff: !motion,
-      setCanvas: this.setCanvas, setDiamond: this.setDiamond, setParts: this.setParts, setBerg: this.setBerg, setBergTip: this.setBergTip, bergDown: this.bergDown, bergMove: this.bergMove, bergUp: this.bergUp, setStage: this.setStage, setBook3: this.setBook3, setBShadow: this.setBShadow, bDown: this.bDown, bMove: this.bMove, bUp: this.bUp, bKey: this.bKey, bNear: this.bNear, bFar: this.bFar, onMove: this.onMove, onLeave: this.onLeave, setRoute: this.setRoute, setTrail: this.setTrail, setTrailGlow: this.setTrailGlow, setHead: this.setHead, setHeadGlow: this.setHeadGlow, setNAV: this.setNAV, setNG1: this.setNG1, setNP: this.setNP, setNINV: this.setNINV, setOutLine: this.setOutLine, setSpark: this.setSpark, setMotes: this.setMotes, setSparkCore: this.setSparkCore, setBuild: this.setBuild, glOff: !s.glOk,
+      setCanvas: this.setCanvas, setDiamond: this.setDiamond, setBerg: this.setBerg, setBergTip: this.setBergTip, bergDown: this.bergDown, bergMove: this.bergMove, bergUp: this.bergUp, setStage: this.setStage, setBook3: this.setBook3, setBShadow: this.setBShadow, bDown: this.bDown, bMove: this.bMove, bUp: this.bUp, bKey: this.bKey, bNear: this.bNear, bFar: this.bFar, onMove: this.onMove, onLeave: this.onLeave, setRoute: this.setRoute, setTrail: this.setTrail, setTrailGlow: this.setTrailGlow, setHead: this.setHead, setHeadGlow: this.setHeadGlow, setNAV: this.setNAV, setNG1: this.setNG1, setNP: this.setNP, setNINV: this.setNINV, setOutLine: this.setOutLine, setSpark: this.setSpark, setMotes: this.setMotes, setSparkCore: this.setSparkCore, setBuild: this.setBuild, glOff: !s.glOk,
       setW1: this.setW1, setW2: this.setW2, setW3: this.setW3, setW4: this.setW4, setBerg2: this.setBerg2, setFS: this.setFS, setBergDash: this.setBergDash
     };
   }
