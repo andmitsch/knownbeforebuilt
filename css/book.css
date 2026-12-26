@@ -713,13 +713,9 @@ html.kb-m .section-section-6{padding-top:52px}
 /* the opened pages (js/pages.js): the viewer of the sample at the end, with a leaf that turns */
 .pgv :is(.pgv-a,.pgv-x){opacity:0;transition:opacity .25s ease,background .2s,color .2s}.pgv.on :is(.pgv-a,.pgv-x){opacity:1;transition:opacity .45s ease .45s,background .2s,color .2s}.pgv.on .pgv-a[aria-disabled=true]{opacity:.22}
 .pgv-book{position:relative;flex:none;margin-bottom:var(--kbz-foot);cursor:default}
-.pgv-book .kbspreadbig{position:relative;margin:0;width:min(calc(var(--kbz-w) - 184px),calc((var(--kbz-h) - 28px - var(--kbz-foot)) * 1.242),2560px)}
+.pgv-book .kbspreadbig{position:relative;margin:0;transform-style:flat;width:min(calc(var(--kbz-w) - 184px),calc((var(--kbz-h) - 28px - var(--kbz-foot)) * 1.242),2560px)}
 .pgv[data-at="1"] .kbpgL,.pgv[data-at="0"] .kbpgR{cursor:pointer}
-.pgv-leaf{position:absolute;left:50%;top:0;width:50%;height:100%;transform-style:preserve-3d;pointer-events:none}
-.pgv-s{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 50%;transform-style:preserve-3d;will-change:transform}
-.pgv-f{position:absolute;inset:0 -.6px 0 0;background-color:#FBF9F6;background-size:2000% 100%;background-repeat:no-repeat;-webkit-backface-visibility:hidden;backface-visibility:hidden}
-.pgv-b{inset:0 0 0 -.6px;transform:rotateY(180deg)}
-.pgv-f b{position:absolute;inset:0}
+.pgv-leaf{position:absolute;max-width:none;pointer-events:none}
 .pgv-sh{position:absolute;top:0;bottom:0;width:50%;pointer-events:none;opacity:0}
 .pgv-shl{left:0;background:linear-gradient(270deg,rgba(46,33,24,.75),rgba(46,33,24,0) 85%)}.pgv-shr{left:50%;background:linear-gradient(90deg,rgba(46,33,24,.75),rgba(46,33,24,0) 85%)}
 .pgv-a{position:absolute;top:50%;width:54px;height:54px;margin-top:-27px;padding:0;display:flex;align-items:center;justify-content:center;border:1.5px solid #111;border-radius:50%;background:#ECE8E5;color:#111;cursor:pointer}
