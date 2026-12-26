@@ -8,7 +8,9 @@
       scroll up. Once back, it stays for the next half screen (at least 320 px) of scrolling down before it leaves
       again, so reading on a little does not chase it away.
       Sets kb-nav-float once the page has left the very top and kb-nav-off while the bar is tucked away.
-   3. Talks & press: --navh carries the header's height, so the page starts below the fixed bar. */
+   3. While the chapters (data-nav-away) fill the window on a desktop, the bar stays away, also when scrolling up. It
+      comes back on the way up as soon as they are left.
+   4. Talks & press: --navh carries the header's height, so the page starts below the fixed bar. */
 (function () {
   var h = document.documentElement;
   var b = navigator.userAgentData && navigator.userAgentData.brands;
@@ -22,10 +24,17 @@
     if (!el) return 140;
     return el.getBoundingClientRect().top + (window.scrollY || 0) - (nav ? nav.getBoundingClientRect().height : 0);
   }
+  function away() {    /* desktop: a tall figure marked data-nav-away gets the whole window, in both scrolling directions */
+    if (h.classList.contains('kb-m')) return false;
+    var el = document.querySelector('[data-nav-away]'), nav = bar(); if (!el || !nav) return false;
+    var r = el.getBoundingClientRect(), n = nav.offsetHeight * (r.width / el.offsetWidth || 1);
+    return r.top < n * 2.6 && r.bottom > n * 1.5;
+  }
   function update() {
     ticking = false;
     var y = window.scrollY || 0;
     h.classList.toggle('kb-nav-float', y > 8);
+    if (away()) { h.classList.add('kb-nav-off'); anchor = null; last = y; return; }
     if (y <= start()) { h.classList.remove('kb-nav-off'); anchor = null; last = y; return; }
     if (h.classList.contains('kb-nav-off')) {                 /* away: back on 6 px of scrolling up */
       if (y > last) last = y; else if (last - y > 6) { h.classList.remove('kb-nav-off'); anchor = y; last = y; }
