@@ -270,10 +270,7 @@ html.js .top-img-2[data-ink-intro]{visibility: hidden}   /* js/heroink.js lays t
 .top-dek{margin: 18px 0 0; max-width: 560px; font: 400 19px/1.55 'Hanken Grotesk', sans-serif; color: #3F3B37}
 .top-ctas{margin-top: 36px; display: flex; align-items: center; gap: 28px}
 .top-link{display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 26px; background: #111111; color: #ECE8E5; text-decoration: none; font: 600 16px/1 'Hanken Grotesk', sans-serif; border-radius: 2px}
-.section-section{height: 740px; flex-shrink: 0; position: relative}
 .section-title{position: absolute; left: 80px; top: 30px; margin: 0; font: 900 64px/1.05 Archivo, sans-serif; letter-spacing: -0.03em}
-.section-box{position: absolute; left: 80px; top: 230px; width: 1280px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 64px}
-.section-article{display: flex; flex-direction: column; gap: 16px; border-top: 1.5px solid #111111; padding-top: 20px}
 .section-label{font: italic var(--bodoni-w) 30px/1 'Instrument Serif','Bodoni Moda',serif}
 .section-text{margin: 0; font: 400 18px/1.55 'Hanken Grotesk', sans-serif; text-wrap: pretty}
 /* positioning standfirst beside the headline, on the grid: starts at the second case column and spans columns two and three */
@@ -281,21 +278,6 @@ html.js .top-img-2[data-ink-intro]{visibility: hidden}   /* js/heroink.js lays t
 .section-lede strong{font-weight: 700}
 /* the cases: an orange opening quote, the reader's line, the situation, and the chapter that answers it.
    Quote, line, situation and chapter sit in four rows that line up across the three columns (subgrid). */
-.who{grid-template-rows: repeat(4, auto); row-gap: 0}
-.who .section-article{display: grid; grid-row: span 4; grid-template-rows: subgrid; gap: 0; border-top: 0; padding-top: 0}
-.who .section-article::before{content: '\201C'; display: block; height: 46px; margin: 0 0 16px -0.045em; font: 900 96px/1 Archivo, sans-serif; color: #F57106}
-/* a slow highlight glides (about 3.4 s) across the quote marks, one after the other, then rests (the warm light of the brush's glistening) */
-.who .section-article::before{background: linear-gradient(105deg, #F57106 0 42%, #FFD7AE 50%, #F57106 58% 100%) 100% 0 / 320% 100% no-repeat; -webkit-background-clip: text; background-clip: text; color: transparent; animation: whoSheen 7s cubic-bezier(.4,0,.4,1) infinite}
-.who .section-article:nth-child(2)::before{animation-delay: .45s}
-.who .section-article:nth-child(3)::before{animation-delay: .9s}
-@keyframes whoSheen{0%{background-position: 100% 0} 48%,100%{background-position: 0 0}}
-.still .who .section-article::before{animation: none}
-@media (prefers-reduced-motion: reduce){.who .section-article::before{animation: none}}
-.who-hook{margin: 0; font: 800 26px/1.16 Archivo, sans-serif; letter-spacing: -0.015em; text-wrap: balance}
-.who .section-text{margin-top: 14px}
-.who-ch{margin: 0; padding-top: 30px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px}
-.who-ch .nvv-ref-k{letter-spacing: .12em; white-space: nowrap}
-.who-ch-a{font: 600 17px/1.35 'Hanken Grotesk', sans-serif; color: #111111; text-wrap: balance}
 .get-section{height: 772px; flex-shrink: 0; position: relative; border-top: 1px solid rgba(17,17,17,0.2); border-bottom: 1px solid rgba(17,17,17,0.2)}
 .get-box{position: absolute; left: 180px; top: 88px; --w: 345px; --h: 552px; --t: 47px}
 .get-box-2{position: absolute; left: 660px; top: 96px; width: 680px; display: flex; flex-direction: column; gap: 22px}
@@ -495,17 +477,9 @@ html.kb-m .top-dek{font-size:17px;margin-top:18px}
 html.kb-m .top-ctas{margin-top:28px;gap:22px}
 
 /* is this you */
-html.kb-m .section-section{height:auto;padding:8px 20px 64px}
 html.kb-m .section-title{position:static;font-size:min(9.6vw,44px)}
-html.kb-m .section-box{position:static;width:auto;grid-template-columns:1fr;gap:30px;margin-top:30px}
 html.kb-m .section-text{font-size:17px}
 html.kb-m .section-lede{position:static;width:auto;margin-top:16px;font-size:19px;line-height:1.5}
-html.kb-m .who{grid-template-rows:none}
-html.kb-m .who .section-article{display:flex;flex-direction:column}
-html.kb-m .who .section-article::before{height:38px;margin-bottom:12px;font-size:80px}
-html.kb-m .who-hook{font-size:23px}
-html.kb-m .who-ch{padding-top:18px}
-html.kb-m .who-ch-a{font-size:16px}
    /* on a phone the line wraps, so the wrap separates label and link */
 
 /* get the book */
@@ -845,3 +819,29 @@ html.kb-menu{overflow:hidden}
 .mn-buy{height:52px;padding:0 28px;display:flex;align-items:center;border-radius:999px;background:#111;color:#fff;font:600 17px/1 'Hanken Grotesk',sans-serif;text-decoration:none}
 .mn-talks{padding:12px 0;font:500 16px/1 'Hanken Grotesk',sans-serif;color:#111;text-underline-offset:5px}
 @media (prefers-reduced-motion:reduce){.mn,.mn *,.mn *::before,.mn *::after,.nav-buy{transition:none!important}}
+
+/* Is this you: six situations as tiles (paper, black, orange), like What you will get */
+.section-section{flex-shrink:0;position:relative;padding:186px 80px 96px;box-sizing:border-box}
+.who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.section-article{display:flex;flex-direction:column;min-height:440px;padding:30px 28px 28px;border-radius:14px;background:#fff;box-sizing:border-box}
+.section-article::before{content:'\201C';display:block;flex:none;height:42px;margin:0 0 14px -.045em;font:900 88px/1 Archivo,sans-serif;color:#F57106}
+.who-hook{margin:0;font:400 31px/1.06 'Instrument Serif',serif;letter-spacing:-.012em;text-wrap:balance}
+.who .section-text{margin-top:auto;padding-top:22px;font-size:16px;line-height:1.5}
+.who-ch{margin:0;padding-top:20px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.who-ch .nvv-ref-k{letter-spacing:.12em;white-space:nowrap}
+.who-ch-a{font:600 16px/1.35 'Hanken Grotesk',sans-serif;color:#111;text-wrap:balance}
+.who-big{grid-column:span 2;padding:34px 36px 32px;background:#141210;color:#F6F0EA}
+.who-big .who-hook{max-width:540px;font-size:58px;line-height:1.02}
+.who-big .section-text{max-width:500px;font-size:17px}
+.who-big .who-ch-a{color:#F6F0EA}.who-big .nvv-ref-k{color:#A79D94}
+.who-warm{background:#F57106}.who-warm::before,.who-warm .nvv-ref-k{color:#111}
+/* the hover line of the links: resting line for black, growing line for orange */
+.who-big .who-ch-a>span:first-of-type{background:rgba(246,240,234,.45)!important}
+.who-warm .who-ch-a>span:last-of-type{background:#111!important}
+.who-more{margin:22px 0 0;font:400 20px/1.5 'Hanken Grotesk',sans-serif;text-wrap:pretty}
+html.kb-m .section-section{padding:8px 20px 64px}
+html.kb-m .who{display:flex;flex-direction:column;gap:10px;margin-top:30px}
+html.kb-m .section-article{min-height:0;padding:24px 22px}
+html.kb-m .who-big .who-hook{font-size:38px}
+html.kb-m .who .section-text{font-size:16px}html.kb-m .who .who-big .section-text{font-size:17px}
+html.kb-m .who-more{font-size:17px}
