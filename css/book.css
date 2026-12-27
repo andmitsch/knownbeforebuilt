@@ -826,7 +826,7 @@ html.kb-menu{overflow:hidden}
 .section-article{display:flex;flex-direction:column;min-height:440px;padding:30px 28px 28px;border-radius:14px;background:#fff;box-sizing:border-box}
 .section-article::before{content:'\201C';display:block;flex:none;height:42px;margin:0 0 14px -.045em;font:900 88px/1 Archivo,sans-serif;color:#F57106}
 /* a slow highlight glides (about 3.4 s) across the orange quote marks, one after the other, then rests (the warm light of the brush's glistening) */
-.section-article:not(.who-warm)::before{background:linear-gradient(105deg,#F57106 0 42%,#FFD7AE 50%,#F57106 58% 100%) 100% 0/320% 100% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;animation:whoSheen 7s cubic-bezier(.4,0,.4,1) infinite}
+.section-article:not(.who-warm)::before{background:linear-gradient(105deg,#F57106 0 42%,#FFD7AE 50%,#F57106 58% 100%) 100% 0/320% 100% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;animation:whoSheen 12s cubic-bezier(.4,0,.4,1) infinite}
 .section-article:nth-child(2)::before{animation-delay:0.45s}.section-article:nth-child(3)::before{animation-delay:0.9s}.section-article:nth-child(5)::before{animation-delay:1.35s}.section-article:nth-child(6)::before{animation-delay:1.8s}
 @keyframes whoSheen{0%{background-position:100% 0}48%,100%{background-position:0 0}}
 .still .section-article:not(.who-warm)::before{animation:none}
