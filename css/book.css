@@ -250,7 +250,7 @@ html.kb-nav-float :is(.nav-nav,body>header.wrap)::after{opacity: 1}
 .nav-link{text-decoration: none; display: flex; align-items: baseline; gap: 8px}
 .nav-label{font: 900 17px/1 Archivo, sans-serif; letter-spacing: -0.01em}
 .nav-label-2{font: italic var(--bodoni-w) 19px/1 'Bodoni Moda', serif}
-.nav-box{display: flex; align-items: center; gap: 40px; font: 500 15px/1 'Hanken Grotesk', sans-serif}
+.nav-box{display: flex; align-items: center; gap: 40px; font: 500 14px/1 'Hanken Grotesk', sans-serif}
 .nav-link-2{text-decoration: none}
 .nav-link-3{text-decoration: none; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border: 1.5px solid #111111; border-radius: 999px; box-sizing: border-box; font-weight: 600}
 .top-section{height: 760px; flex-shrink: 0; position: relative}
@@ -267,14 +267,14 @@ html.js .top-img-2[data-ink-intro]{visibility: hidden}   /* js/heroink.js lays t
 @keyframes kbHeroSheen{from{background-position: 100% 0} to{background-position: 0 0}}
 @media (prefers-reduced-motion: reduce){.kb-brushed .top-h-o{animation: none}}
 .top-line{margin: 30px 0 0; font: 400 36px/1.2 'Instrument Serif', serif; text-wrap: balance}
-.top-dek{margin: 18px 0 0; max-width: 560px; font: 400 19px/1.55 'Hanken Grotesk', sans-serif; color: #3F3B37}
+.top-dek{margin: 18px 0 0; max-width: 560px; font: 400 18px/1.55 'Hanken Grotesk', sans-serif; color: #3F3B37}
 .top-ctas{margin-top: 36px; display: flex; align-items: center; gap: 28px}
 .top-link{display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 26px; background: #111111; color: #ECE8E5; text-decoration: none; font: 600 16px/1 'Hanken Grotesk', sans-serif; border-radius: 2px}
 .section-title{position: absolute; left: 80px; top: 30px; margin: 0; font: 900 64px/1.05 Archivo, sans-serif; letter-spacing: -0.03em}
 .section-label{font: italic var(--bodoni-w) 30px/1 'Instrument Serif','Bodoni Moda',serif}
 .section-text{margin: 0; font: 400 18px/1.55 'Hanken Grotesk', sans-serif; text-wrap: pretty}
 /* positioning standfirst beside the headline, on the grid: starts at the second case column and spans columns two and three */
-.section-lede{position: absolute; left: 528px; top: 38px; width: 832px; margin: 0; font: 400 23px/1.5 'Hanken Grotesk', sans-serif; text-wrap: pretty}
+.section-lede{position: absolute; left: 528px; top: 38px; width: 832px; margin: 0; font: 400 22px/1.5 'Hanken Grotesk', sans-serif; text-wrap: pretty}
 .section-lede strong{font-weight: 700}
 /* the cases: an orange opening quote, the reader's line, the situation, and the chapter that answers it.
    Quote, line, situation and chapter sit in four rows that line up across the three columns (subgrid). */
@@ -284,12 +284,12 @@ html.js .top-img-2[data-ink-intro]{visibility: hidden}   /* js/heroink.js lays t
 .get-title{margin: 0; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-top: 30px}
 .get-label{font: 900 64px/1 Archivo, sans-serif; letter-spacing: -0.03em}
 .get-label-2{font: italic var(--bodoni-w) 62px/1 'Bodoni Moda', serif}
-.get-text{margin: 0; max-width: 600px; font: var(--bodoni-w) 25px/1.3 'Instrument Serif','Bodoni Moda',serif}
-.get-text-2{margin: 0; max-width: 600px; font: 400 17px/1.6 'Hanken Grotesk', sans-serif; text-wrap: pretty; font-size: 18px}
-.get-label-3{font-size: 15px}
-.get-list{margin: 0; display: flex; gap: 48px; font: 400 15px/1.4 'Hanken Grotesk', sans-serif}
+.get-text{margin: 0; max-width: 600px; font: var(--bodoni-w) 26px/1.3 'Instrument Serif','Bodoni Moda',serif}
+.get-text-2{margin: 0; max-width: 600px; font: 400 18px/1.6 'Hanken Grotesk', sans-serif; text-wrap: pretty; font-size: 18px}
+.get-label-3{font-size: 14px}
+.get-list{margin: 0; display: flex; gap: 48px; font: 400 14px/1.4 'Hanken Grotesk', sans-serif}
 .get-box-3{display: flex; flex-direction: column; gap: 4px}
-.get-term{font: 700 11px/1 'Hanken Grotesk', sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: #5E5954}
+.get-term{font: 700 10px/1 'Hanken Grotesk', sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: #5E5954}
 .get-detail{margin: 0}
 .get-link-3{color: #111111}
 .get-box-4{margin-top: 10px; display: flex; align-items: center; gap: 28px}
@@ -302,13 +302,13 @@ html.js .top-img-2[data-ink-intro]{visibility: hidden}   /* js/heroink.js lays t
 .system-section{height: 932px; flex-shrink: 0; position: relative}
 .system-svg{position: absolute; left: 330px; top: 150px; overflow: visible; transform-origin: 320px 150px; touch-action: pan-y}
 .system-svg-2{position: absolute; left: 0; top: 285px; overflow: visible; pointer-events: none}
-.system-text{position: absolute; left: 80px; top: 268px; margin: 0; font: 700 11px/1 'Hanken Grotesk', sans-serif; letter-spacing: 0.18em; text-transform: uppercase}
-.system-text-2{position: absolute; left: 80px; top: 318px; margin: 0; font: 700 11px/1 'Hanken Grotesk', sans-serif; letter-spacing: 0.18em; text-transform: uppercase; color: #5E5954}
+.system-text{position: absolute; left: 80px; top: 268px; margin: 0; font: 700 10px/1 'Hanken Grotesk', sans-serif; letter-spacing: 0.18em; text-transform: uppercase}
+.system-text-2{position: absolute; left: 80px; top: 318px; margin: 0; font: 700 10px/1 'Hanken Grotesk', sans-serif; letter-spacing: 0.18em; text-transform: uppercase; color: #5E5954}
 .system-box{position: absolute; left: 626px; top: 112px; width: 44px; height: 44px; pointer-events: none}
 .system-svg-3{display: block}
 .system-box-2{position: absolute; left: 920px; top: 166px; width: 420px; display: flex; flex-direction: column; gap: 6px}
 .system-text-3{margin: 0; display: flex; align-items: baseline; gap: 12px}
-.system-label{font: 800 22px/1 Archivo, sans-serif}
+.system-label{font: 800 18px/1 Archivo, sans-serif}
 .system-label-2{font: italic var(--bodoni-w) 24px/1 'Instrument Serif','Bodoni Moda',serif}
 .system-text-4{margin: 0; font: 400 16px/1.45 'Hanken Grotesk', sans-serif; max-width: 420px}
 .system-box-3{position: absolute; left: 672px; top: 190px; width: 228px; height: 1px; background: #111111}
@@ -317,7 +317,7 @@ html.js .top-img-2[data-ink-intro]{visibility: hidden}   /* js/heroink.js lays t
 .system-box-6{position: absolute; left: 866px; top: 625px; width: 34px; height: 0; border-top: 1px dashed #111111}
 .system-box-7{position: absolute; left: 832px; top: 770px; width: 68px; height: 1px; background: #111111}
 .system-box-8{position: absolute; left: 920px; top: 336px; width: 420px; display: flex; flex-direction: column; gap: 6px}
-.system-label-3{font: 800 20px/1 Archivo, sans-serif}
+.system-label-3{font: 800 18px/1 Archivo, sans-serif}
 .system-label-4{font: italic var(--bodoni-w) 22px/1 'Instrument Serif','Bodoni Moda',serif}
 .system-text-5{margin: 0; font: 400 16px/1.45 'Hanken Grotesk', sans-serif}
 .system-box-9{position: absolute; left: 920px; top: 466px; width: 420px; display: flex; flex-direction: column; gap: 6px}
@@ -339,7 +339,7 @@ html.js .top-img-2[data-ink-intro]{visibility: hidden}   /* js/heroink.js lays t
 .section-label-10{position: relative; display: inline-block; white-space: nowrap; padding: 0 8px}
 /* Citation under the NVV formula, in the style of the sample-pages caption: chapter label + italic link that opens the chapter */
    /* chapter label · link, one line, one type */
-.nvv-ref-k{font: 700 11px/1.2 'Hanken Grotesk', sans-serif; letter-spacing: 0.18em; text-transform: uppercase; color: #5E5954}
+.nvv-ref-k{font: 700 10px/1.2 'Hanken Grotesk', sans-serif; letter-spacing: 0.18em; text-transform: uppercase; color: #5E5954}
 
 .section-box-5{display: flex; flex-direction: column; gap: 4px; margin-top: 12px; font: 400 14px/1.5 'Hanken Grotesk', sans-serif; color: #5E5954}
 .section-section-4{height: 372px; flex-shrink: 0; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0}
@@ -349,7 +349,7 @@ html.js .top-img-2[data-ink-intro]{visibility: hidden}   /* js/heroink.js lays t
 .section-box-6{margin-top: 32px}
 .section-link{flex-shrink: 0; display: flex; align-items: center; height: 56px; padding: 0 36px; background: #F57106; color: #FFFFFF; text-decoration: none; font: 700 18px/1 'Hanken Grotesk', sans-serif; letter-spacing: 0.01em; border-radius: 2px}
 .section-section-5{height: 963px; margin-top: 28px; flex-shrink: 0; position: relative}
-.section-text-6{position: absolute; left: 80px; top: 104px; margin: 0; font: 700 12px/1 'Hanken Grotesk', sans-serif; letter-spacing: 0.2em; text-transform: uppercase}
+.section-text-6{position: absolute; left: 80px; top: 104px; margin: 0; font: 700 10px/1 'Hanken Grotesk', sans-serif; letter-spacing: 0.2em; text-transform: uppercase}
 .section-title-5{position: absolute; left: 80px; top: 134px; width: 1000px; margin: 0; font: 900 64px/1.05 Archivo, sans-serif; text-wrap: balance; letter-spacing: -0.03em}
 .section-box-7{position: absolute; left: 80px; top: 320px; width: 1280px; height: 64px}
 .section-box-8{position: absolute; left: 60px; top: 32px; width: 1060px; height: 1.5px; background: #111111}
@@ -386,16 +386,16 @@ html.js .top-img-2[data-ink-intro]{visibility: hidden}   /* js/heroink.js lays t
 
 .book-link-2{text-decoration: none; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 22px; border: 1.5px solid #111111; border-radius: 999px; box-sizing: border-box; color: #111111; font: 600 16px/1 'Hanken Grotesk', sans-serif}
 
-.book-label-6{font: 700 11px / 1 "Hanken Grotesk", sans-serif; letter-spacing: 0.18em; text-transform: uppercase}
+.book-label-6{font: 700 10px / 1 "Hanken Grotesk", sans-serif; letter-spacing: 0.18em; text-transform: uppercase}
 
 .book-box-7{--fs: 18px}
 .author-section{height: 1320px; flex-shrink: 0; position: relative}
-.author-text{position: absolute; left: 80px; top: 60px; margin: 0; font: 700 12px/1 'Hanken Grotesk', sans-serif; letter-spacing: 0.2em; text-transform: uppercase}
-.author-box{position: absolute; left: 80px; top: 100px; width: 360px; height: 360px; border-radius: 50%; border: 1.5px dashed #111111; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font: 500 13px/1.4 'Hanken Grotesk', sans-serif; color: #5E5954}
+.author-text{position: absolute; left: 80px; top: 60px; margin: 0; font: 700 10px/1 'Hanken Grotesk', sans-serif; letter-spacing: 0.2em; text-transform: uppercase}
+.author-box{position: absolute; left: 80px; top: 100px; width: 360px; height: 360px; border-radius: 50%; border: 1.5px dashed #111111; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font: 500 14px/1.4 'Hanken Grotesk', sans-serif; color: #5E5954}
 .author-img{position: absolute; left: -1.5px; top: -1.5px; width: 360px; height: 360px; border-radius: 50%; object-fit: cover; display: block}
 .author-box-2{position: absolute; left: 520px; top: 100px; width: 460px; display: flex; flex-direction: column; gap: 20px}
 .author-title{margin: 0; font: 900 64px/1.05 Archivo, sans-serif; letter-spacing: -0.03em; white-space: nowrap}
-.author-text-2{margin: 0; font: 400 17px/1.6 'Hanken Grotesk', sans-serif; text-wrap: pretty; width: 823px}
+.author-text-2{margin: 0; font: 400 18px/1.6 'Hanken Grotesk', sans-serif; text-wrap: pretty; width: 823px}
 .author-box-3{display: flex; gap: 14px; margin-top: 16px}
 .author-box-4{position: absolute; left: 1100px; top: 640px; width: 250px; height: 261px}
 .author-box-5{position: absolute; left: 80px; top: 640px; width: 1280px; display: flex; flex-direction: column; gap: 88px}
@@ -403,20 +403,20 @@ html.js .top-img-2[data-ink-intro]{visibility: hidden}   /* js/heroink.js lays t
 .author-box-6{width: 740px; display: flex; flex-direction: column; gap: 28px}
 .author-text-3{margin: 0; font: italic var(--bodoni-w) 36px/1.25 'Instrument Serif','Bodoni Moda',serif; text-wrap: pretty; font-family: 'Instrument Serif','Bodoni Moda',serif}
 .author-box-7{align-self: flex-start}
-.author-link{font: 800 24px/1 Archivo, sans-serif; align-self: flex-start}
+.author-link{font: 800 22px/1 Archivo, sans-serif; align-self: flex-start}
 .author-box-8{display: flex; flex-direction: column; gap: 18px}
-.author-heading{margin: 0; font: 700 12px/1 'Hanken Grotesk', sans-serif; letter-spacing: 0.2em; text-transform: uppercase}
+.author-heading{margin: 0; font: 700 10px/1 'Hanken Grotesk', sans-serif; letter-spacing: 0.2em; text-transform: uppercase}
 .author-box-9{display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px}
 .author-box-10{border-top: 1px solid rgba(17,17,17,0.3); padding-top: 14px; display: flex; flex-direction: column; gap: 6px}
-.author-heading-2{margin: 0; font: 800 17px/1.25 Archivo, sans-serif}
-.author-text-4{margin: 0; font: 400 15px/1.45 'Hanken Grotesk', sans-serif; color: #3F3B37; margin-bottom: 6px}
-.author-link-2{align-self: flex-start; font: 600 15px/1.4 'Hanken Grotesk', sans-serif}
-.author-text-5{margin: 0; font: 400 15px/1.45 'Hanken Grotesk', sans-serif; color: #3F3B37}
+.author-heading-2{margin: 0; font: 800 16px/1.25 Archivo, sans-serif}
+.author-text-4{margin: 0; font: 400 16px/1.45 'Hanken Grotesk', sans-serif; color: #3F3B37; margin-bottom: 6px}
+.author-link-2{align-self: flex-start; font: 600 16px/1.4 'Hanken Grotesk', sans-serif}
+.author-text-5{margin: 0; font: 400 16px/1.45 'Hanken Grotesk', sans-serif; color: #3F3B37}
 .author-link-3{position: relative; margin-top: -26px; align-self: start; box-sizing: border-box; border: 1.5px solid #111111; background: #F6F4F2; box-shadow: 7px 7px 0 #F57106; padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #111111}
-.author-label{font: 700 11px/1 'Hanken Grotesk', sans-serif; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.75}
+.author-label{font: 700 12px/1 'Hanken Grotesk', sans-serif; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.75}
 .author-label-2{font: 900 30px/1 Archivo, sans-serif; letter-spacing: -0.02em}
-.author-label-3{font: 400 15px/1.45 'Hanken Grotesk', sans-serif}
-.author-label-4{display: flex; align-items: center; gap: 8px; margin-top: 4px; font: 600 15px/1 'Hanken Grotesk', sans-serif; text-decoration: underline; text-decoration-color: #F57106; text-decoration-thickness: 2px; text-underline-offset: 5px}
+.author-label-3{font: 400 16px/1.45 'Hanken Grotesk', sans-serif}
+.author-label-4{display: flex; align-items: center; gap: 8px; margin-top: 4px; font: 600 16px/1 'Hanken Grotesk', sans-serif; text-decoration: underline; text-decoration-color: #F57106; text-decoration-thickness: 2px; text-underline-offset: 5px}
 .footer-footer{position: absolute; left: 80px; top: 1240px; width: 1280px; height: 60px; border-top: 1px solid rgba(17,17,17,0.25); display: flex; align-items: center; justify-content: space-between; font: 400 14px/1 'Hanken Grotesk', sans-serif}
 .footer-label{display: flex; align-items: center; gap: 7px; color: #3F3B37}
 .footer-box{display: flex; gap: 28px}
@@ -472,14 +472,14 @@ html.kb-m .top-img{width:280px;height:auto}
 html.kb-m .top-img-2{left:18px;top:-21px;width:280px;height:auto}
 html.kb-m .top-copy{position:relative;left:auto;top:auto;width:auto}
 html.kb-m .top-h{margin-top:8px;text-wrap:wrap;font-size:clamp(40px,12.4vw,56px)}
-html.kb-m .top-line{margin-top:20px;font-size:27px}
-html.kb-m .top-dek{font-size:17px;margin-top:18px}
+html.kb-m .top-line{margin-top:20px;font-size:26px}
+html.kb-m .top-dek{font-size:18px;margin-top:18px}
 html.kb-m .top-ctas{margin-top:28px;gap:22px}
 
 /* is this you */
 html.kb-m .section-title{position:static;font-size:min(9.6vw,44px)}
-html.kb-m .section-text{font-size:17px}
-html.kb-m .section-lede{position:static;width:auto;margin-top:16px;font-size:19px;line-height:1.5}
+html.kb-m .section-text{font-size:16px}
+html.kb-m .section-lede{position:static;width:auto;margin-top:16px;font-size:18px;line-height:1.5}
    /* on a phone the line wraps, so the wrap separates label and link */
 
 /* get the book */
@@ -491,7 +491,7 @@ html.kb-m .get-box-2{position:static;width:auto;align-self:stretch;gap:18px}
 html.kb-m .get-title{margin-top:0;gap:8px}
 html.kb-m .get-label{font-size:min(9.6vw,44px)}
 html.kb-m .get-label-2{font-size:calc(min(9.6vw,44px)*.97)}
-html.kb-m .get-text{font-size:20px}
+html.kb-m .get-text{font-size:22px}
 html.kb-m .get-box-4{flex-direction:column;align-items:flex-start;gap:18px}
 
 /* cost of building blindly */
@@ -516,7 +516,7 @@ html.kb-m .system-box-8::before{background:rgba(245,113,6,.12)}
 html.kb-m .system-box-9::before{background:rgba(245,113,6,.26)}
 html.kb-m .system-box-10::before{background:rgba(245,113,6,.42);border-style:dashed}
 html.kb-m .system-box-11::before{background:rgba(245,113,6,.62)}
-html.kb-m .system-label{font-size:20px}
+html.kb-m .system-label{font-size:18px}
 html.kb-m .system-label-3{font-size:18px}
 html.kb-m .system-text-4,html.kb-m .system-text-5{max-width:none}
 
@@ -525,7 +525,7 @@ html.kb-m .section-section-3{height:auto;padding:228px 20px 60px;overflow:hidden
 html.kb-m .section-svg{left:calc(50% - 75px);top:44px;width:150px;height:164px;transform-origin:75px 35px}
 html.kb-m .section-svg-2{left:calc(50% - 130px);top:76px;width:260px;height:8px}
 html.kb-m .section-box-3{position:relative;left:auto;top:auto;width:auto;height:auto;gap:22px}
-html.kb-m .section-heading{font-size:13px;line-height:1.3}
+html.kb-m .section-heading{font-size:14px;line-height:1.3}
 html.kb-m .section-title-3{font-size:27px;line-height:1.5;height:auto}
 html.kb-m .section-mark{padding:0 10px}
 html.kb-m .section-text-3{font-size:18px;line-height:1.6;white-space:normal}
@@ -537,7 +537,7 @@ html.kb-m .section-text-5{margin-top:26px;font-size:26px}
 
 /* the Product Decision System, vertical. Diagram origin: (--ox, --oy); 360 px wide. */
 html.kb-m .section-section-5{--ox:calc(50% - 180px);--oy:236px;height:1146px;margin-top:0;overflow:hidden}
-html.kb-m .section-text-6{left:20px;top:44px;font-size:12px}
+html.kb-m .section-text-6{left:20px;top:44px;font-size:10px}
 html.kb-m .section-title-5{left:20px;right:20px;top:68px;width:auto;font-size:min(9.6vw,44px);line-height:1.05}
 html.kb-m .pds-light,html.kb-m .pds-sparks{left:var(--ox);top:var(--oy);width:360px;height:700px}
 html.kb-m .pds-conn,html.kb-m .section-label-12,html.kb-m .section-label-13,html.kb-m .section-label-14,html.kb-m .section-label-15,html.kb-m .section-label-16,html.kb-m .section-label-17{display:none}
@@ -601,7 +601,7 @@ html.kb-m .author-box-5{position:relative;left:auto;top:auto;width:auto;margin-t
 html.kb-m .author-img-2{left:auto;right:-96px;top:-176px;width:210px;height:220px;z-index:0;pointer-events:none}
 html.kb-m .author-box-6{position:relative;z-index:1;width:auto;gap:24px}
 html.kb-m .author-text-3{font-size:26px;padding-right:56px}
-html.kb-m .author-link{font-size:20px}
+html.kb-m .author-link{font-size:18px}
 html.kb-m .author-box-9{grid-template-columns:1fr;gap:26px}
 html.kb-m .author-link-3{margin-top:6px;margin-right:7px}
 html.kb-m .footer-footer{position:static;width:auto;height:auto;margin-top:64px;padding:20px 0 36px;flex-direction:column;align-items:flex-start;gap:18px}
@@ -620,12 +620,12 @@ html.kb-m .footer-box{flex-wrap:wrap;gap:12px 22px}
 .learn-n{flex: none; font: 400 178px/.72 'Instrument Serif', serif; letter-spacing: -0.045em; color: var(--on); font-variant-numeric: lining-nums; padding-bottom: 3px}
 .learn-x{min-width: 0}
 .learn h3{margin: 0; font: 400 46px/1 'Instrument Serif', serif; letter-spacing: -0.012em; color: var(--on); text-wrap: balance}
-.learn-b{margin: 12px 0 0; font: 700 19px/1.25 Archivo, sans-serif; letter-spacing: -0.012em; color: var(--on); text-wrap: balance}
-.learn-p{margin: 6px 0 0; font: 400 15.5px/1.42 'Hanken Grotesk', sans-serif; color: var(--soft); text-wrap: pretty}
+.learn-b{margin: 12px 0 0; font: 700 18px/1.25 Archivo, sans-serif; letter-spacing: -0.012em; color: var(--on); text-wrap: balance}
+.learn-p{margin: 6px 0 0; font: 400 16px/1.42 'Hanken Grotesk', sans-serif; color: var(--soft); text-wrap: pretty}
 :is(.l-value,.l-anti) .learn-t{padding: 14px 34px 34px; gap: 26px}
 :is(.l-value,.l-anti) .learn-n{font-size: 236px}
 :is(.l-value,.l-anti) .learn-b{margin-top: 14px; font-size: 22px}
-:is(.l-value,.l-anti) .learn-p{font-size: 16.5px}
+:is(.l-value,.l-anti) .learn-p{font-size: 16px}
 .l-value h3{font-size: 58px}
 /* the long title stays on one line, beside the head of the 9 */
 .l-anti h3{white-space: nowrap}
@@ -642,7 +642,7 @@ html.kb-m .learn .learn-t{flex-direction:column;align-items:flex-start;gap:12px;
 html.kb-m .learn .learn-n{font-size:140px}
 html.kb-m .learn h3{margin-top:0;font-size:min(9.6vw,38px);white-space:normal}
 html.kb-m .learn .learn-b{margin-top:9px;font-size:18px}
-html.kb-m .learn .learn-p{margin-top:7px;font-size:15.5px}
+html.kb-m .learn .learn-p{margin-top:7px;font-size:16px}
 html.kb-m .learn :is(.l-cost,.l-bias) .learn-p{margin-top:2px}
 
 /* the tiles follow the book */
@@ -650,7 +650,7 @@ html.kb-m .learn :is(.l-cost,.l-bias) .learn-p{margin-top:2px}
 html.kb-m .section-section-6{padding-top:52px}
 /* the iceberg is an example from the book: said below the waterline, with the pages it comes from */
 .ice-ex{position:absolute;left:80px;top:386px;width:300px}
-.ice-say{margin:0 0 38px;font:400 27px/1.24 'Instrument Serif',serif;color:#111;text-wrap:pretty}
+.ice-say{margin:0 0 38px;font:400 26px/1.24 'Instrument Serif',serif;color:#111;text-wrap:pretty}
 .ice-pages{margin:0;width:270px}
 .ice-pages .kbspreadbtn{width:100%}.ice-pages .kbspread{--fs:4px;width:100%}
 .ice-pages figcaption{display:flex;flex-direction:column;gap:8px;margin-top:24px}
@@ -672,7 +672,7 @@ html.kb-m .section-section-6{padding-top:52px}
 .pgv-x svg{transition:transform .35s cubic-bezier(.2,.7,.2,1)}.pgv-x:hover svg{transform:rotate(90deg)}
 .pgv-xm{position:fixed;z-index:2;top:calc(10px + env(safe-area-inset-top,0px));right:12px;border-radius:50%;background:#ECE8E5}
 :is(.pgv-a,.pgv-x):focus-visible{outline:2px solid #111;outline-offset:3px}
-html.kb-m .ice-ex{position:static;width:auto;margin:0 20px 40px}html.kb-m .ice-say{margin-bottom:26px;font-size:25px}html.kb-m .ice-pages{width:auto;display:flex;align-items:center;gap:24px}html.kb-m .ice-pages .kbspreadbtn{flex:none;width:176px}html.kb-m .ice-pages figcaption{margin:0}html.kb-m .ice-pages .book-label-6{line-height:1.5}
+html.kb-m .ice-ex{position:static;width:auto;margin:0 20px 40px}html.kb-m .ice-say{margin-bottom:26px;font-size:26px}html.kb-m .ice-pages{width:auto;display:flex;align-items:center;gap:24px}html.kb-m .ice-pages .kbspreadbtn{flex:none;width:176px}html.kb-m .ice-pages figcaption{margin:0}html.kb-m .ice-pages .book-label-6{line-height:1.5}
 html.kb-m .system-text{top:62px}
 /* the iceberg moves up to its headline */
 html:not(.kb-m) .section-section-2{height:168px}
@@ -686,14 +686,14 @@ html:not(.kb-m) .author-section{height:1258px}html:not(.kb-m) .footer-footer{top
 html:not(.kb-m) .system-section{height:916px}
 .section-section-3{height:auto;box-sizing:border-box;margin:64px 80px 104px;padding:60px 56px 54px;border-radius:20px;background:#141210;overflow:hidden}
 html:not(.kb-m) .section-section-3{min-height:560px}
-.vw .vw-h{color:#F6F0EA;font-size:58px;letter-spacing:-.032em}.vw .vw-s{color:#C9C0B8;font-size:31px}
+.vw .vw-h{color:#F6F0EA;font-size:58px;letter-spacing:-.032em}.vw .vw-s{color:#C9C0B8;font-size:30px}
 html:not(.kb-m) .section-box-3{position:relative;z-index:1;left:auto;top:auto;width:770px;height:auto;min-height:446px;gap:0}
 html:not(.kb-m) .section-title-3{height:auto;margin-top:54px;font-size:38px;line-height:1.5}
 html:not(.kb-m) .section-box-4{margin-top:26px}html:not(.kb-m) .section-text-3{font-size:25px}.section-box-5{display:none}
 .section-section-3 :is(.section-title-3,.section-text-3,.section-mark,.section-label-10,.nvv-ref-a){color:#F6F0EA}.section-section-3 :is(.nvv-ref-k,.nvv-ref-sep){color:#A79D94}
 .c-line{position:absolute;right:0;top:30px;width:440px;height:500px}.c-line canvas{display:block;width:100%;height:100%}
 .c-tag{position:absolute;left:338px;top:372px;margin:0;display:flex;align-items:center;font:400 27px/1 'Instrument Serif',serif;color:#E9E1D9}.c-tag::before{content:"";width:38px;height:1px;margin-right:11px;background:#A79D94}.c-tag sub{align-self:flex-end;font-size:.64em;line-height:.9}
-html.kb-m .vw-h{font-size:min(9.6vw,44px)}html.kb-m .vw .vw-h{font-size:min(8.6vw,38px)}html.kb-m .vw-s{margin-top:12px;font-size:25px}html.kb-m .vw .vw-s{font-size:23px;margin-bottom:6px}
+html.kb-m .vw-h{font-size:min(9.6vw,44px)}html.kb-m .vw .vw-h{font-size:min(8.6vw,38px)}html.kb-m .vw-s{margin-top:12px;font-size:26px}html.kb-m .vw .vw-s{font-size:22px;margin-bottom:6px}
 html.kb-m .section-section-3{margin:30px 14px 56px;padding:346px 20px 34px;border-radius:16px}
 html.kb-m .c-line{left:0;right:0;top:10px;width:100%;height:330px}html.kb-m .c-tag{left:calc(50% + 58px);top:250px;font-size:22px}html.kb-m .c-tag::before{width:26px;margin-right:8px}
 html:not(.kb-m) .c-line canvas{-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%);mask-image:linear-gradient(90deg,transparent,#000 24%)}
@@ -707,7 +707,7 @@ html:not(.kb-m) .c-line canvas{-webkit-mask-image:linear-gradient(90deg,transpar
 /* or: they lie on a page of the book, with its running head */
 html:root .ex-wrap{margin:26px 0 150px;padding:44px 0 26px}html:root .ex-lead{padding-bottom:0}
 html:root .ex-wrap::before{content:"";position:absolute;inset:0 28px;background:#FDFCFA;border-radius:3px;box-shadow:1px 1px 0 #EFEAE4,2px 2px 0 #E1DAD2,3px 3px 0 #EFEAE4,4px 4px 0 #DDD5CC,5px 5px 0 #EFEAE4,6px 6px 0 #D8D0C6,0 30px 60px -26px rgba(46,33,24,.34)}
-html:root .ex-run{display:flex;justify-content:space-between;padding:0 80px;font:700 13px/1 Archivo,sans-serif;letter-spacing:.01em}.ex-run span{display:flex;align-items:center;gap:13px}.ex-run i{width:1px;height:20px;background:#111}
+html:root .ex-run{display:flex;justify-content:space-between;padding:0 80px;font:700 12px/1 Archivo,sans-serif;letter-spacing:.01em}.ex-run span{display:flex;align-items:center;gap:13px}.ex-run i{width:1px;height:20px;background:#111}
 html:root .system-section{clip-path:inset(0 28px)}html:root :is(.kbberg path[fill="#ECE8E5"]){fill:#FDFCFA}html:root .section-section-3{margin-bottom:96px}html:root .ex-out{margin-bottom:34px}
 html.kb-m .ex-lead{padding:26px 20px 0;font-size:38px}html.kb-m .ex-out{display:block;margin:-22px 20px 56px}html.kb-m .ex-out p{font-size:26px;margin-bottom:12px}
 html.kb-m:root .ex-wrap{padding-top:26px;margin-bottom:84px}html.kb-m:root .ex-wrap::before{inset:0 6px}html.kb-m:root .ex-run{padding:0 20px;font-size:10px}html.kb-m:root .system-section{clip-path:inset(0 6px)}
@@ -717,14 +717,14 @@ html:not(.kb-m) .author-box-5{position:relative;left:auto;top:auto;grid-area:2/1
 .au{padding:70px 80px 0}.au-top{position:relative;height:640px;border-bottom:1.5px solid #111}
 .au-fig{position:absolute;left:-160px;bottom:0;width:828px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 84%,transparent);mask-image:linear-gradient(90deg,#000 84%,transparent)}.au-cut{display:block;width:100%;height:auto;filter:grayscale(1) contrast(1.06);transition:filter .7s ease}.au-fig:hover .au-cut{filter:grayscale(0) contrast(1)}
 .au-q{position:absolute;left:640px;right:0;top:50%;transform:translateY(-46%)}
-.au-lead{margin:0;font:400 48px/1.18 'Instrument Serif',serif;letter-spacing:-.01em;text-wrap:pretty}.au-name{margin:32px 0 0;font:900 32px/1.05 Archivo,sans-serif;letter-spacing:-.018em}
-.au-bio{margin-top:44px}.au-bio p{margin:0;columns:2;column-gap:64px;font:400 17px/1.6 'Hanken Grotesk',sans-serif;text-wrap:pretty}.au-bio a{display:inline-block;margin-top:28px;padding-bottom:3px;font:500 16px/1.4 'Hanken Grotesk',sans-serif;color:#111}
+.au-lead{margin:0;font:400 46px/1.18 'Instrument Serif',serif;letter-spacing:-.01em;text-wrap:pretty}.au-name{margin:32px 0 0;font:900 30px/1.05 Archivo,sans-serif;letter-spacing:-.018em}
+.au-bio{margin-top:44px}.au-bio p{margin:0;columns:2;column-gap:64px;font:400 16px/1.6 'Hanken Grotesk',sans-serif;text-wrap:pretty}.au-bio a{display:inline-block;margin-top:28px;padding-bottom:3px;font:500 16px/1.4 'Hanken Grotesk',sans-serif;color:#111}
 html.kb-m .author-section{display:block}html.kb-m .au{padding:20px 0 0}html.kb-m .au-top{height:auto}html.kb-m .au-q{position:static;transform:none}html.kb-m .au-lead{font-size:30px}html.kb-m .au-name{margin:18px 0 4px;font-size:26px}
 html.kb-m .au-top{display:flex;flex-direction:column-reverse}html.kb-m .au-fig{position:relative;left:auto;width:auto;margin:0 -20px}html.kb-m .au-cut{width:122%;margin-left:-14%}html.kb-m .au-bio{margin-top:26px}html.kb-m .au-bio p{columns:1;font-size:16px}
 html.kb-m:root .ex-run{font-size:9px;white-space:nowrap}html.kb-m .ex-run span{gap:7px}html.kb-m .ex-run i{height:13px}
 
 /* the note under the equation */
-.nvv-note{margin:2px 0 0;font:400 17px/1.55 'Hanken Grotesk',sans-serif;color:#C9BFB6;text-wrap:pretty}.nvv-note span{white-space:nowrap}
+.nvv-note{margin:2px 0 0;font:400 18px/1.55 'Hanken Grotesk',sans-serif;color:#C9BFB6;text-wrap:pretty}.nvv-note span{white-space:nowrap}
 .nvv-note a{color:#F6F0EA;font-weight:600;white-space:nowrap}
 html:not(.kb-m) .section-section-3 .nvv-note{margin-top:auto}
 html.kb-m .nvv-note{font-size:16px}
@@ -741,7 +741,7 @@ html:not(.kb-m) .book-title{position:static}
 .cx-rn{font:400 30px/1 'Instrument Serif',serif}
 .cx-rw{writing-mode:vertical-rl;transform:rotate(180deg);display:flex;flex-direction:column;gap:7px;white-space:nowrap}
 .cx-rt{font:800 22px/1 Archivo,sans-serif;letter-spacing:-.015em}
-.cx-rs{font:400 18.5px/1 'Instrument Serif',serif;color:#5E5954;transition:color .2s}
+.cx-rs{font:400 18px/1 'Instrument Serif',serif;color:#5E5954;transition:color .2s}
 @media (hover:hover){.cx-row:hover{background:#141210;color:#F6F0EA}.cx-row:hover .cx-rs{color:#C9BFB6}}
 .cx-row:focus-visible{outline:2px solid #111;outline-offset:-5px}
 .cx-i.on .cx-row{opacity:0;pointer-events:none}.cx-i.on:has(.cx-row:focus-visible){outline:2px solid #111;outline-offset:3px}
@@ -749,14 +749,14 @@ html:not(.kb-m) .book-title{position:static}
 .cx-i.on .cx-in{opacity:1;visibility:visible;transition:opacity .4s .22s}
 .cx-w{box-sizing:border-box;height:100%;padding:36px 44px 30px;display:flex;flex-direction:column;color:#111}
 .cx .cx-n{font:400 76px/.85 'Instrument Serif',serif;color:#F57106}
-.cx .cx-t{margin-top:28px;font:900 42px/1.04 Archivo,sans-serif;letter-spacing:-.03em;text-wrap:balance}
-.cx .cx-s{margin-top:12px;font:400 27px/1.2 'Instrument Serif',serif;color:#5E5954;text-wrap:pretty}
-.cx .cx-b{margin-top:16px;font:400 16.5px/1.55 'Hanken Grotesk',sans-serif;text-wrap:pretty}.cx-b a{color:inherit}
+.cx .cx-t{margin-top:28px;font:900 44px/1.04 Archivo,sans-serif;letter-spacing:-.03em;text-wrap:balance}
+.cx .cx-s{margin-top:12px;font:400 26px/1.2 'Instrument Serif',serif;color:#5E5954;text-wrap:pretty}
+.cx .cx-b{margin-top:16px;font:400 16px/1.55 'Hanken Grotesk',sans-serif;text-wrap:pretty}.cx-b a{color:inherit}
 .cx-art{position:relative;flex:1;min-height:0;margin:18px -44px 20px}.cx-art canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .cx-book,.cx-get{display:flex;align-items:center;gap:24px;color:inherit;text-decoration:none}.cx-book{flex:none;position:relative;perspective:900px}
 .cx-book .kbspreadbtn{width:148px;flex:none;display:block}.cx-book .kbspread{--fs:10px;width:100%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .cx-floor{display:none}
-.cx .cx-cap{font:400 15px/1.45 'Hanken Grotesk',sans-serif;color:#5E5954}.cx-cap b{font-weight:600;color:#111}.cx-book p.cx-cap b{display:block}.cx-get .cx-cap b{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
+.cx .cx-cap{font:400 16px/1.45 'Hanken Grotesk',sans-serif;color:#5E5954}.cx-cap b{font-weight:600;color:#111}.cx-book p.cx-cap b{display:block}.cx-get .cx-cap b{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
 @media (hover:hover){.cx-get:hover .cx-cap b{text-decoration-color:#F57106}}
 /* small preview: the first spread of the chapter, as it is in the book */
 .cx-open{cursor:inherit}.cx-open .kbpg{display:block;padding:0}.cx-open .kbspread{display:flex}
@@ -776,10 +776,10 @@ html:not(.js) .cx{display:block;height:auto}html:not(.js) .cx-i{margin-bottom:6p
 /* phone: they lie on top of each other */
 html.kb-m .cx{flex-direction:column;height:auto;gap:5px;margin-top:26px}html.kb-m .cx-i,html.kb-m .cx-i.on{flex:none}
 html.kb-m .cx-row{position:static;width:100%;height:auto;flex-direction:row;justify-content:flex-start;align-items:baseline;padding:17px 16px;-webkit-tap-highlight-color:transparent}
-html.kb-m .cx-rn{width:52px;flex:none;font-size:25px}html.kb-m .cx-rw{writing-mode:horizontal-tb;transform:none;white-space:normal;gap:5px}html.kb-m .cx-rt{font-size:19px;line-height:1.1}
+html.kb-m .cx-rn{width:52px;flex:none;font-size:26px}html.kb-m .cx-rw{writing-mode:horizontal-tb;transform:none;white-space:normal;gap:5px}html.kb-m .cx-rt{font-size:18px;line-height:1.1}
 html.kb-m .cx-i.on .cx-row{position:absolute;height:1px;padding:0;overflow:hidden}
 html.kb-m .cx-in{position:static;width:auto;display:none}html.kb-m .cx-i.on .cx-in{display:block}
-html.kb-m .cx-w{height:auto;padding:26px 20px 26px}html.kb-m .cx .cx-n{font-size:64px}html.kb-m .cx .cx-t{margin-top:22px;font-size:32px}html.kb-m .cx .cx-s{font-size:23px}html.kb-m .cx .cx-b{font-size:16px}
+html.kb-m .cx-w{height:auto;padding:26px 20px 26px}html.kb-m .cx .cx-n{font-size:64px}html.kb-m .cx .cx-t{margin-top:22px;font-size:30px}html.kb-m .cx .cx-s{font-size:22px}html.kb-m .cx .cx-b{font-size:16px}
 html.kb-m .cx-art{flex:none;height:190px;margin:22px -20px 24px}html.kb-m :is(.cx-book,.cx-get){gap:20px}html.kb-m .cx-book .kbspreadbtn{width:132px}
 html.kb-m .cx-cta{justify-content:center}
 
@@ -816,7 +816,7 @@ html.kb-menu{overflow:hidden}
 .mn li a span{display:block;opacity:0;transform:translateY(70%);transition:transform .7s cubic-bezier(.2,.75,.2,1) calc(150ms + var(--i)*45ms),opacity .45s ease calc(150ms + var(--i)*45ms),color .2s}.mn.on li a span{opacity:1;transform:none}.mn li a:active span{color:#C85600}
 .mn-end{margin-top:auto;padding-top:32px;display:flex;align-items:center;gap:26px;opacity:0;transform:translateY(16px);transition:opacity .5s ease .46s,transform .7s cubic-bezier(.2,.75,.2,1) .46s}.mn.on .mn-end{opacity:1;transform:none}
 .mn.out :is(li a span,.mn-end){transition-delay:0s!important;transition-duration:.25s!important}
-.mn-buy{height:52px;padding:0 28px;display:flex;align-items:center;border-radius:999px;background:#111;color:#fff;font:600 17px/1 'Hanken Grotesk',sans-serif;text-decoration:none}
+.mn-buy{height:52px;padding:0 28px;display:flex;align-items:center;border-radius:999px;background:#111;color:#fff;font:600 18px/1 'Hanken Grotesk',sans-serif;text-decoration:none}
 .mn-talks{padding:12px 0;font:500 16px/1 'Hanken Grotesk',sans-serif;color:#111;text-underline-offset:5px}
 @media (prefers-reduced-motion:reduce){.mn,.mn *,.mn *::before,.mn *::after,.nav-buy{transition:none!important}}
 
@@ -831,23 +831,25 @@ html.kb-menu{overflow:hidden}
 @keyframes whoSheen{0%{background-position:100% 0}48%,100%{background-position:0 0}}
 .still .section-article:not(.who-warm)::before{animation:none}
 @media (prefers-reduced-motion:reduce){.section-article:not(.who-warm)::before{animation:none}}
-.who-hook{margin:0;font:400 31px/1.06 'Instrument Serif',serif;letter-spacing:-.012em;text-wrap:balance}
+.who-hook{margin:0;font:400 30px/1.06 'Instrument Serif',serif;letter-spacing:-.012em;text-wrap:balance}
 .who .section-text{margin-top:auto;padding-top:22px;font-size:16px;line-height:1.5}
 .who-ch{margin:0;padding-top:20px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .who-ch .nvv-ref-k{letter-spacing:.12em;white-space:nowrap}
 .who-ch-a{font:600 16px/1.35 'Hanken Grotesk',sans-serif;color:#111;text-wrap:balance}
 .who-big{grid-column:span 2;padding:34px 36px 32px;background:#141210;color:#F6F0EA}
 .who-big .who-hook{max-width:540px;font-size:58px;line-height:1.02}
-.who-big .section-text{max-width:500px;font-size:17px}
+.who-big .section-text{max-width:500px;font-size:16px}
 .who-big .who-ch-a{color:#F6F0EA}.who-big .nvv-ref-k{color:#A79D94}
 .who-warm{background:#F57106}.who-warm::before,.who-warm .nvv-ref-k{color:#111}
 /* the hover line of the links: resting line for black, growing line for orange */
 .who-big .who-ch-a>span:first-of-type{background:rgba(246,240,234,.45)!important}
 .who-warm .who-ch-a>span:last-of-type{background:#111!important}
-.who-more{margin:22px 0 0;font:400 20px/1.5 'Hanken Grotesk',sans-serif;text-wrap:pretty}
+.who-more{margin:22px 0 0;font:400 18px/1.5 'Hanken Grotesk',sans-serif;text-wrap:pretty}
 html.kb-m .section-section{padding:8px 20px 64px}
 html.kb-m .who{display:flex;flex-direction:column;gap:10px;margin-top:30px}
 html.kb-m .section-article{min-height:0;padding:24px 22px}
 html.kb-m .who-big .who-hook{font-size:38px}
-html.kb-m .who .section-text{font-size:16px}html.kb-m .who .who-big .section-text{font-size:17px}
-html.kb-m .who-more{font-size:17px}
+html.kb-m .who .section-text{font-size:16px}html.kb-m .who .who-big .section-text{font-size:16px}
+html.kb-m .who-more{font-size:18px}
+/* this narrow tile keeps its size, otherwise one word is left alone on the last line */
+html:not(.kb-m) .l-cost .learn-p{font-size:15.5px}
