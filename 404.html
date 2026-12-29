@@ -24,6 +24,8 @@
 <!-- GitHub shows this page for every address that does not exist, at any depth. All paths therefore start with a slash. -->
 <!-- GitHub shows this page for every address that does not exist, at any depth. All paths therefore start with a slash. -->
 <!-- GitHub shows this page for every address that does not exist, at any depth. All paths therefore start with a slash. -->
+<!-- GitHub shows this page for every address that does not exist, at any depth. All paths therefore start with a slash. -->
+<!-- GitHub shows this page for every address that does not exist, at any depth. All paths therefore start with a slash. -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found — Known Before Built</title>
 
@@ -237,6 +239,8 @@ h1 {
 	width: 100%;
 	height: 100%;
 	display: block;
+	opacity: 0;
+	transition: opacity .4s;
 	-webkit-tap-highlight-color: transparent;
 }
 
@@ -696,8 +700,10 @@ function kbWords(z, els) { els.forEach(function (el) { var c = getComputedStyle(
 	function lean(w) { return .80 + ((w < 760 ? .42 : .64) - .80) * read; }
 	function place(w, h) { var b = document.querySelector('.words').getBoundingClientRect().bottom - stage.getBoundingClientRect().top, ph = w < 760, z = Math.min(w * (ph ? .53 : .425), (h - b - 14) / (stage.dataset.fit || .97)), y = b + 14 + z * .63 + (ph ? Math.max(0, h - b - 14 - z * 1.25) * .4 : 0), x = w * (ph ? .55 : .5), yaw = ph ? .08 : .055;
 		if (read) { var a = lean(w), c = .8045 * Math.cos(a), e = .8045 * Math.sin(a), up = c * 4.6 / (4.6 + e) + .13, dn = c * 4.6 / (4.6 - e) + .07, z2 = Math.min(w * (ph ? .92 : .425), (h - b - (ph ? 66 : 26)) / (up + dn)); z += (z2 - z) * read; x += (w * .5 - (ph ? foq * z2 * .515 : 0) - x) * read; y += (b + 12 + z2 * up - y) * read; yaw *= 1 - .75 * read; } return { x: x, y: y, size: z, yaw: yaw }; }
-	var B = null; try { B = kbBook(cv, { place: place, onDraw: function (z) { root.classList.remove('gl'); kbWords(z, words); root.classList.add('gl'); } }); } catch (e) { B = null; }
+	// an empty drawing area is black, so it stays invisible until the first picture is in it; only then do the painted words take over from the real ones
+	var live = false, B = null; try { B = kbBook(cv, { place: place, onDraw: function (z) { root.classList.remove('gl'); kbWords(z, words); if (live) root.classList.add('gl'); } }); } catch (e) { B = null; }
 	if (!B) { cv.style.display = 'none'; root.classList.remove('gl'); words[0].textContent = 'Page 404 doesn’t exist.'; words[1].textContent = 'The book ends on page 332. What you’re looking for isn’t here.'; return; }
+	var draw = B.draw, first = true; B.draw = function (s) { draw(s); if (!first) return; first = false; cv.style.opacity = 1; setTimeout(function () { if (cv.style.display === 'none') return; live = true; root.classList.add('gl'); }, 420); };
 	// if the graphics card gives up, the words stay
 	cv.addEventListener('webglcontextlost', function () { seen = false; cv.style.display = 'none'; root.classList.remove('gl'); });
 	var mx = 0, my = 0, tx = 0, ty = 0, last = 0, seen = true;
@@ -719,15 +725,18 @@ function kbWords(z, els) { els.forEach(function (el) { var c = getComputedStyle(
 	function reach(d) { if (px === null) return 0; var a = B.pick(px, py), x = d * a[0], y = Math.max(Math.abs(a[1]) - .8, 0), k = Math.max(0, Math.min(1, (x - .3) / .6)) * Math.max(0, Math.min(1, (1.32 - x) / .12)) * Math.max(0, 1 - y / .12); return k * k * (3 - 2 * k); }
 	function aim() { return pos + man.reduce(function (a, f) { return a + f.d; }, 0); }
 	function turn(d) { var a = aim(), b = a + d; if (!ready || b < 0 || b > B.LEAVES || man.length > 3 || (man.length && man[0].d !== d)) return; [2 * a, 2 * a + 1, 2 * b, 2 * b + 1].forEach(B.sharp); if (still) { pos = b; requestAnimationFrame(tick); return; } man.push({ k: Math.min(a, b), d: d, t: 0, c: side === d ? up : 0 }); up = 0; }
+	// only the book reacts, not the words or the empty space around it; on a phone also the edges beside it, where the thumb is
+	function onBook(e) { var r = cv.getBoundingClientRect(), a = B.pick(e.clientX - r.left, e.clientY - r.top); return Math.abs(a[1]) < .84 && (r.width < 760 || Math.abs(a[0]) < 1.07); }
+	cv.addEventListener('pointermove', function (e) { cv.style.cursor = ready && onBook(e) ? 'pointer' : ''; }, { passive: true });
 	// on a phone one page is shown at a time, so a tap moves on by one page and only every other tap turns a leaf
 	function step(d) { if (!ready || cv.clientWidth >= 760) return turn(d); var a = aim(), n; if (man.length) return; if (a === B.LEAVES) { if (d < 0) { turn(-1); foc = -1; } return; } n = 2 * a + (foc > 0 ? 1 : 0) + d; if (n >> 1 === a && !B.blank(n)) { foc = d; if (still) requestAnimationFrame(tick); return; } turn(d); foc = -d; if (aim() < B.LEAVES && B.blank(2 * aim() + (foc > 0 ? 1 : 0))) foc = d; if (aim() === B.LEAVES) foc = -1; }
-	var dx = null, swiped = false; cv.style.touchAction = 'pan-y'; cv.addEventListener('pointerdown', function (e) { dx = e.pointerType === 'touch' ? e.clientX : null; swiped = false; }); cv.addEventListener('pointerup', function (e) { if (dx !== null && Math.abs(e.clientX - dx) > 36) { swiped = true; step(e.clientX > dx ? -1 : 1); } dx = null; });
-	cv.addEventListener('click', function (e) { if (swiped) { swiped = false; return; } var r = cv.getBoundingClientRect(); step(e.clientX - r.left < (r.width < 760 && read > .5 ? r.width / 2 : place(r.width, r.height).x) ? -1 : 1); });
+	var dx = null, swiped = false; cv.style.touchAction = 'pan-y'; cv.addEventListener('pointerdown', function (e) { dx = e.pointerType === 'touch' && onBook(e) ? e.clientX : null; swiped = false; }); cv.addEventListener('pointerup', function (e) { if (dx !== null && Math.abs(e.clientX - dx) > 36) { swiped = true; step(e.clientX > dx ? -1 : 1); } dx = null; });
+	cv.addEventListener('click', function (e) { if (swiped) { swiped = false; return; } if (!onBook(e)) return; var r = cv.getBoundingClientRect(); step(e.clientX - r.left < (r.width < 760 && read > .5 ? r.width / 2 : place(r.width, r.height).x) ? -1 : 1); });
 	addEventListener('keydown', function (e) { if (e.altKey || e.ctrlKey || e.metaKey) return; if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
 	var warm = 2 * N0; function tick(n) { if (!still && warm <= 2 * B.LEAVES) { for (var w = 0; w < 6; w++) B.warm(warm++); n = 0; last = 0; } if (t0 === null || (!still && n === 0)) t0 = n || performance.now(); if (!n) n = t0; var dt = Math.min(.05, (n - (last || n)) / 1000), t = still ? 99 : (n - t0) / 1000; last = n; if (!still) cam(dt);
 		var fly = [], L = N0, R = N0, sum = N0; for (var i = 0; i < N; i++) { var p = (t - S[i]) / U[i]; if (p >= 1) L = N0 + i + 1; if (p > 0) R = N0 + i + 1; var e = p >= 1 ? 1 : p > 0 ? ease(p) * .75 + .25 * Math.sin(p * Math.PI / 2) : 0; sum += e; if (p > 0 && p < 1) fly.push({ p: e, front: 2 * (N0 + i) + 1, back: 2 * (N0 + i) + 2, lag: .42 }); }
 		// afterwards the pages can be turned by hand; the glass page steps aside while someone is reading
-		if (t > END + 1.6 && !ready) { ready = true; cv.style.cursor = 'pointer'; }
+		if (t > END + 1.6 && !ready) ready = true;
 		man = man.filter(function (f) { f.t += Math.min(dt, .034) / .85; if (f.t >= 1) { pos += f.d; return false; } return true; }); if (ready && (man.length || pos < B.LEAVES)) { var ks = man.map(function (f) { return f.k; }); L = ks.length ? Math.min.apply(0, ks) : pos; R = ks.length ? Math.max.apply(0, ks) + 1 : pos; sum = L; fly = man.slice().sort(function (a, b) { return a.k - b.k; }).map(function (f) { var e = ease(f.t) * .75 + .25 * Math.sin(f.t * Math.PI / 2); e = f.d > 0 ? e : 1 - e; sum += e; var w = Math.min(1, f.t * 1.7), c = f.c * (1 - w) * (1 - w) * (1 + 2 * w); return { p: e, front: 2 * f.k + 1, back: 2 * f.k + 2, lag: .42 * Math.min(1, f.t * 4), curl: c }; }); }
 		// two sheets in each direction are always ready
 		if (ready && !still && !man.length && ++rest % 4 === 0) { var P = 2 * pos; B.prepare([P, P + 1, P - 1, P - 2, P + 2, P + 3, P - 3, P - 4, P + 4, P + 5]); }
