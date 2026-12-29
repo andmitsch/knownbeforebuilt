@@ -83,8 +83,7 @@ body {
 	-webkit-font-smoothing: antialiased;
 }
 
-.top,
-.foot {
+.top {
 	width: 100%;
 	max-width: 1440px;
 	margin: 0 auto;
@@ -114,23 +113,8 @@ body {
 	font: italic 500 19px/1 'Bodoni Moda', serif;
 }
 
-.foot {
-	min-height: 72px;
-	flex-wrap: wrap;
-	gap: 8px 24px;
-	font-size: 14px;
-}
 
-.foot nav {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 8px 24px;
-}
 
-.foot a {
-	color: inherit;
-	text-decoration: none;
-}
 
 /* the ink line of the other pages, with the orange one growing over it */
 .ln {
@@ -202,8 +186,7 @@ h1 {
 }
 
 @media (max-width: 760px) {
-	.top,
-	.foot {
+	.top {
 		padding: 0 20px;
 	}
 
@@ -219,9 +202,6 @@ h1 {
 		font-size: 15px;
 	}
 
-	.foot {
-		padding: 16px 20px 20px;
-	}
 
 	h1 {
 		font-size: 40px;
@@ -391,6 +371,61 @@ h1 {
 		margin-top: 12px;
 	}
 }
+
+/* no footer: the scene fills the window, the two legal links stay */
+.stage {
+	max-height: none;
+}
+
+.lg {
+	position: absolute;
+	z-index: 2;
+	display: flex;
+	gap: 18px;
+	font: 400 10px/1 'Hanken Grotesk', sans-serif;
+	letter-spacing: .02em;
+	color: #6F655D;
+}
+
+.lg a {
+	padding: 6px 0;
+	color: inherit;
+	text-decoration: none;
+	transition: color .25s;
+}
+
+.lg a:hover,
+.lg a:focus-visible {
+	color: var(--ink);
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+	.lg {
+		left: 20px;
+		bottom: 0;
+	}
+
+	/* small text, but a full-size area for the thumb */
+	.lg a {
+		padding: 17px 0;
+	}
+}
+
+/* upwards along the right edge, like the chapter spines on the homepage */
+@media (min-width: 761px) {
+	.lg {
+		right: 26px;
+		top: 50%;
+		writing-mode: vertical-rl;
+		transform: translateY(-50%) rotate(180deg);
+	}
+
+	.lg a {
+		padding: 0 6px;
+	}
+}
 </style>
 
 <script>
@@ -405,8 +440,8 @@ h1 {
 <canvas class="cv" aria-hidden="true"></canvas>
 <header class="top"><a class="brand" href="/" aria-label="Known Before Built, home">KNOWN <i>before</i> BUILT</a><nav class="tn"><a class="tl" href="/#book">See all chapters</a><a class="pill" href="/">Back to the book</a></nav></header>
 <div class="words"><h1 class="paint">Page 404 doesn’t exist.</h1><p class="sub paint">The book ends on page 332. What you’re looking for isn’t here.</p></div>
+<nav class="lg" aria-label="Legal"><a href="/legal-notice.html">Legal Notice</a><a href="/privacy.html">Privacy</a></nav>
 </main>
-<footer class="foot"><span>© Andreas Mitschke</span><nav><a href="https://andreasmitschke.com/grant-and-bear-publishing/">Grant &amp; Bear Publishing</a><a href="/legal-notice.html">Legal Notice</a><a href="/privacy.html">Privacy</a></nav></footer>
 <script>
 // A book in WebGL: bent pages, real light, and one page made of glass.
 // kbBook(canvas, { onDraw(g) paints what lies behind the book, turn, tilt, place(w,h) }) returns the controls, or null without WebGL 2.
@@ -660,7 +695,7 @@ function kbWords(z, els) { els.forEach(function (el) { var c = getComputedStyle(
 	var read = 0, foc = -1, foq = -1;
 	function lean(w) { return .80 + ((w < 760 ? .42 : .64) - .80) * read; }
 	function place(w, h) { var b = document.querySelector('.words').getBoundingClientRect().bottom - stage.getBoundingClientRect().top, ph = w < 760, z = Math.min(w * (ph ? .53 : .425), (h - b - 14) / (stage.dataset.fit || .97)), y = b + 14 + z * .63 + (ph ? Math.max(0, h - b - 14 - z * 1.25) * .4 : 0), x = w * (ph ? .55 : .5), yaw = ph ? .08 : .055;
-		if (read) { var a = lean(w), c = .8045 * Math.cos(a), e = .8045 * Math.sin(a), up = c * 4.6 / (4.6 + e) + .13, dn = c * 4.6 / (4.6 - e) + .07, z2 = Math.min(w * (ph ? .92 : .425), (h - b - 26) / (up + dn)); z += (z2 - z) * read; x += (w * .5 - (ph ? foq * z2 * .515 : 0) - x) * read; y += (b + 12 + z2 * up - y) * read; yaw *= 1 - .75 * read; } return { x: x, y: y, size: z, yaw: yaw }; }
+		if (read) { var a = lean(w), c = .8045 * Math.cos(a), e = .8045 * Math.sin(a), up = c * 4.6 / (4.6 + e) + .13, dn = c * 4.6 / (4.6 - e) + .07, z2 = Math.min(w * (ph ? .92 : .425), (h - b - (ph ? 66 : 26)) / (up + dn)); z += (z2 - z) * read; x += (w * .5 - (ph ? foq * z2 * .515 : 0) - x) * read; y += (b + 12 + z2 * up - y) * read; yaw *= 1 - .75 * read; } return { x: x, y: y, size: z, yaw: yaw }; }
 	var B = null; try { B = kbBook(cv, { place: place, onDraw: function (z) { root.classList.remove('gl'); kbWords(z, words); root.classList.add('gl'); } }); } catch (e) { B = null; }
 	if (!B) { cv.style.display = 'none'; root.classList.remove('gl'); words[0].textContent = 'Page 404 doesn’t exist.'; words[1].textContent = 'The book ends on page 332. What you’re looking for isn’t here.'; return; }
 	// if the graphics card gives up, the words stay
