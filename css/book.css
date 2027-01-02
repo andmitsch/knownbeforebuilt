@@ -62,7 +62,7 @@
 	--kb-small: 14px; /* navigation, book details, footer */
 	--kb-body: 16px; /* body text, links (the narrow Economic tile keeps 15.5px) */
 	--kb-large: 18px; /* intro texts, main buttons */
-	--kb-lede: 22px; /* "Is this you?" intro, spine titles, email */
+	--kb-lede: 22px; /* "Is this you?" intro and chapter lines, spine titles, email */
 	--kb-sub: 26px; /* subheads */
 	--kb-quote: 30px; /* small tile quotes, spine numerals, your name */
 	--kb-standfirst: 36px; /* lines under the large titles */
@@ -1947,7 +1947,7 @@ html.js .top-img-2[data-ink-intro] {
 	text-decoration: none;
 	font: 700 var(--kb-large)/1 var(--kb-font-body);
 	letter-spacing: 0.01em;
-	border-radius: 2px;
+	border-radius: 999px;
 }
 
 .get-label-4 {
@@ -2353,7 +2353,7 @@ html.js .top-img-2[data-ink-intro] {
 	text-decoration: none;
 	font: 700 var(--kb-large)/1 var(--kb-font-body);
 	letter-spacing: 0.01em;
-	border-radius: 2px;
+	border-radius: 999px;
 }
 
 .section-section-5 {
@@ -5751,18 +5751,24 @@ html.kb-menu {
 	line-height: 1.5;
 }
 
+/* the line at the foot of a tile: which chapter it is, and its title as a link */
 .who-ch {
-	margin: 0;
-	padding-top: 20px;
+	margin: 20px 0 0;
+	padding-top: 16px;
+	border-top: 1px solid rgba(17, 17, 17, 0.2);
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
-	gap: 10px;
+	gap: 8px;
 }
 
-.who-ch .nvv-ref-k {
-	letter-spacing: 0.12em;
-	white-space: nowrap;
+.who-ch-n {
+	font: 400 var(--kb-lede)/1.1 var(--kb-font-serif);
+}
+
+.who-ch-n b {
+	font-weight: 400;
+	color: var(--kb-orange);
 }
 
 .who-ch-a {
@@ -5793,8 +5799,8 @@ html.kb-menu {
 	color: var(--kb-cream);
 }
 
-.who-big .nvv-ref-k {
-	color: #a79d94;
+.who-big .who-ch {
+	border-top-color: rgba(246, 240, 234, 0.2);
 }
 
 .who-warm {
@@ -5802,8 +5808,12 @@ html.kb-menu {
 }
 
 .who-warm::before,
-.who-warm .nvv-ref-k {
+.who-warm .who-ch-n b {
 	color: var(--kb-ink);
+}
+
+.who-warm .who-ch {
+	border-top-color: rgba(17, 17, 17, 0.35);
 }
 
 /* the hover line of the links: resting line for black, growing line for orange */
